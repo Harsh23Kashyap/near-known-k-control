@@ -1,0 +1,12 @@
+Font: Newsreader
+Designer: Production Type
+Licence: SIL Open Font License 1.1 (ofl/)
+Licence files: LICENSE
+Source: https://fonts.google.com/specimen/Newsreader
+CSS2 request: https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,200..800&display=swap
+Retrieved: 2026-12-01 (UTC)
+Files:
+  newsreader-normal-200-800-latin.woff2  (normal 200 800, latin)
+  LICENSE  (licence)
+
+Licence reminder: keep the licence file with the fonts; do not sell the fonts on their own.

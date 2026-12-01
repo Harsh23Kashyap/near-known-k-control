@@ -1,0 +1,108 @@
+{
+ "label": "authored diagnostic",
+ "post_hoc": true,
+ "note": "Not in PROTOCOL.md. The protocol has no exclusions and its result is the 30-scene value in analysis.json.",
+ "run_dir": "results/extension",
+ "dropped_seed": 10013,
+ "full_cohort_check": {
+  "ratio_matches_analysis": true,
+  "ci95_matches_analysis": true
+ },
+ "full_cohort": {
+  "n": 30,
+  "seeds": [
+   10000,
+   10001,
+   10002,
+   10003,
+   10004,
+   10005,
+   10006,
+   10007,
+   10008,
+   10009,
+   10010,
+   10011,
+   10012,
+   10013,
+   10014,
+   10015,
+   10016,
+   10017,
+   10018,
+   10019,
+   10020,
+   10021,
+   10022,
+   10023,
+   10024,
+   10025,
+   10026,
+   10027,
+   10028,
+   10029
+  ],
+  "ratio_mean_nrmse_near_over_control": 1.364314466536406,
+  "ci95": [
+   1.1941178918852198,
+   1.9756787828749416
+  ],
+  "means": {
+   "near_k2": 0.08364029298081141,
+   "knls_k2": 0.061305729017995074,
+   "benchmark_full_noisy": 0.08144832280144074,
+   "emac": 0.26441080352148194,
+   "near_without_reg": 0.9549069039980516
+  },
+  "near_below_benchmark_mean": false
+ },
+ "without_dropped": {
+  "n": 29,
+  "seeds": [
+   10000,
+   10001,
+   10002,
+   10003,
+   10004,
+   10005,
+   10006,
+   10007,
+   10008,
+   10009,
+   10010,
+   10011,
+   10012,
+   10014,
+   10015,
+   10016,
+   10017,
+   10018,
+   10019,
+   10020,
+   10021,
+   10022,
+   10023,
+   10024,
+   10025,
+   10026,
+   10027,
+   10028,
+   10029
+  ],
+  "ratio_mean_nrmse_near_over_control": 1.862269181017573,
+  "ci95": [
+   1.7212571813203517,
+   2.0096700214482066
+  ],
+  "means": {
+   "near_k2": 0.04113463776799738,
+   "knls_k2": 0.022088448967147043,
+   "benchmark_full_noisy": 0.08189974236542155,
+   "emac": 0.2550432114264153,
+   "near_without_reg": 0.9656577140689947
+  },
+  "near_below_benchmark_mean": true
+ },
+ "control_seconds_mean_all_scenes": 0.02965666666666666,
+ "control_seconds_max_all_scenes": 0.0429
+}

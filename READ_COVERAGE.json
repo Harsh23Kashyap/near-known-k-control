@@ -1,0 +1,84 @@
+{
+ "paper": {
+  "title": "NEAR: Neural Electromagnetic Array Response",
+  "version": "ICML 2025, PMLR 267:5749-5774 (no arXiv version found)",
+  "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/bu25c/bu25c.pdf",
+  "pdf_sha256": "0eb6084a3c0272c4366cb60b4943b7707342254f4372ec3c9d0965b705a64d13"
+ },
+ "pages_total": 26,
+ "pages_read": 26,
+ "figures_total": 13,
+ "figures_inspected": [
+  "Figure 1 (p3): target geometry and 8 x 8 sub-Nyquist sampling pattern",
+  "Figure 2 (p8): resolution probability vs angle separation, values read from a 300 dpi crop",
+  "Figure 3 (p8): DOA error vs number of targets, bar labels read from a 300 dpi crop",
+  "Figure 4 (p9): radar active sensing workflow",
+  "Figure 5 (p9): IMAGEVK-74 board and real-world setup",
+  "Figure 6 (p24): point clouds K=1 scenario 1",
+  "Figure 7 (p24): point clouds K=1 scenario 2",
+  "Figure 8 (p25): point clouds K=2 scenario 1",
+  "Figure 9 (p25): point clouds K=2 scenario 2",
+  "Figure 10 (p25): point clouds K=3 scenario 1",
+  "Figure 11 (p25): point clouds K=3 scenario 2",
+  "Figure 12 (p26): point clouds K=4 scenario 1",
+  "Figure 13 (p26): point clouds K=4 scenario 2"
+ ],
+ "code": {
+  "repo": "https://github.com/J1mmyYu1/NEAR",
+  "commit": "87138ec7624754c1f716b21a551b28fd898330ca",
+  "license": "MIT",
+  "files_read": [
+   {
+    "path": "model.py",
+    "lines": 54
+   },
+   {
+    "path": "train.py",
+    "lines": 223
+   },
+   {
+    "path": "utils.py",
+    "lines": 94
+   },
+   {
+    "path": "README.md",
+    "lines": 36
+   },
+   {
+    "path": "LICENSE",
+    "lines": 21
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "EMaC baseline (CVX, MATLAB)",
+   "reason": "not in the repository; the paper cites Chen and Chi 2013 solved with CVX; no released implementation located in this stage"
+  },
+  {
+   "path": "SIREN and NeRF2 baseline implementations",
+   "reason": "not in the repository; external projects not read in this stage"
+  },
+  {
+   "path": "simulation data generator and evaluation scripts (NRMSE, angle estimation, resolution probability)",
+   "reason": "not released; train.py expects a prepared .mat file with an 'Observation' matrix"
+  },
+  {
+   "path": "IMAGEVK-74 measurements and radar processing code",
+   "reason": "not released; Tables 4 to 6 and Figures 6 to 13 cannot be rerun"
+  }
+ ],
+ "open_questions": [
+  "Loss norm: paper eq. 10 uses squared L2; train.py uses an L1 sum for data and regularizer terms. Which produced the tables?",
+  "Input range: paper says (-1, 1]; train.py encodes linspace(0, 1). Which was used?",
+  "train.py decays the adaptation learning rates by 0.1 after step 20,000; the paper does not mention it. Was it used?",
+  "Which angle estimator and peak picking produced Figures 2 and 3 in simulation?",
+  "Table 1 does not state the number of targets; Table 2's caption implies 2.",
+  "Table 3 at 2 targets (NEAR 0.0461, EMaC 0.1941) differs from Tables 1 and 2 (0.0495, 0.1889) for what reads as the same setting; separate random draws?",
+  "Benchmark row is about 0.93 times my analytic expectation (0.886 sigma_n) at all 3 SNRs, consistent with one fixed set of 50 draws reused across SNR; to confirm by simulation.",
+  "No seeds or minimum angle separation are stated for the random scenes.",
+  "Only EMaC is a model-based baseline in simulation; how does NEAR compare with a classical estimator also given K (matrix pencil, ESPRIT, K-target least squares)?",
+  "NEAR has lower response NRMSE than the noisy full array but 2.7 to 4.1 times its DOA error with 2 or 3 targets (Figure 3). Why?",
+  "Per-scene fit time on this CPU is unmeasured; Table 6 (550.83 s) does not say which device or experiment was timed."
+ ]
+}

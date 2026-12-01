@@ -1,0 +1,44 @@
+# Structural numbers only: none of them is a result. One number token per line, as the claims scan reads it.
+# Publication year of the paper in its citation (ICML 2025).
+2025
+# Measured rows and columns of the 8 x 8 pattern on the 20 x 20 grid (PROTOCOL.md, Data; paper Appendix C.1.1).
+9
+14
+19
+# Scene identifiers: the 30 cohort seeds (PROTOCOL.md, Evaluation cohort).
+10000
+10001
+10002
+10003
+10004
+10005
+10006
+10007
+10008
+10009
+10010
+10011
+10012
+10013
+10014
+10015
+10016
+10017
+10018
+10019
+10020
+10021
+10022
+10023
+10024
+10025
+10026
+10027
+10028
+10029
+# Tick labels of the log axes in the scene plane.
+0.01
+0.1
+# Licence versions in the sources list (SIL Open Font License 1.1, CC BY 4.0).
+1.1
+4.0

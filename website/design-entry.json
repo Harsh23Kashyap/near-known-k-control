@@ -1,0 +1,10 @@
+{
+ "slug": "study-005",
+ "institution": "University of California San Diego",
+ "area": "wireless sensing and radar array signal processing",
+ "accent": "#74548e",
+ "type_pairing": "Newsreader headings and text / Martian Mono figures, seeds and array indices",
+ "archetype": "split first screen with the finding beside one saved scene drawn as a sampled aperture, then a scene bench with a method-pair comparison, a four-step scoring replay and export, then labelled disclosures",
+ "signature": "sampled aperture: the 20 x 20 virtual array as square cells, the real part of the response as a teal and graphite fringe (data colours, not the violet accent), the 64 measured cells ringed in ink, and each method's per-cell error on one shared scale whose root mean square is its NRMSE; the 30 scenes on a log-log plane of control against NEAR NRMSE with the equal line and the 1.10 margin",
+ "motion": "user-started finite four-step replay of how one scene is scored, with pause, reset and direct stepping; colour and opacity transitions only; no entrance motion"
+}

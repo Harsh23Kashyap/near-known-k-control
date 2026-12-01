@@ -1,0 +1,244 @@
+{
+ "pairs": [
+  {
+   "name": "light: primary text on page",
+   "fg": "#132325",
+   "bg": "#f3f6f6",
+   "kind": "text"
+  },
+  {
+   "name": "light: primary text on raised surface",
+   "fg": "#132325",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light: primary text on sunken surface",
+   "fg": "#132325",
+   "bg": "#e8eeee",
+   "kind": "text"
+  },
+  {
+   "name": "light: secondary text on page",
+   "fg": "#3b4d50",
+   "bg": "#f3f6f6",
+   "kind": "text"
+  },
+  {
+   "name": "light: secondary text on raised surface",
+   "fg": "#3b4d50",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light: muted text on page",
+   "fg": "#536569",
+   "bg": "#f3f6f6",
+   "kind": "text"
+  },
+  {
+   "name": "light: muted text on sunken surface",
+   "fg": "#536569",
+   "bg": "#e8eeee",
+   "kind": "text"
+  },
+  {
+   "name": "light: accent text on page",
+   "fg": "#74548e",
+   "bg": "#f3f6f6",
+   "kind": "text"
+  },
+  {
+   "name": "light: accent text on raised surface",
+   "fg": "#74548e",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light: text on accent button",
+   "fg": "#ffffff",
+   "bg": "#74548e",
+   "kind": "text"
+  },
+  {
+   "name": "light: control border on page",
+   "fg": "#6e8084",
+   "bg": "#f3f6f6",
+   "kind": "ui"
+  },
+  {
+   "name": "light: control border on raised surface",
+   "fg": "#6e8084",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light: focus ring on page",
+   "fg": "#132325",
+   "bg": "#f3f6f6",
+   "kind": "ui"
+  },
+  {
+   "name": "light: measured-cell ring on fringe zero",
+   "fg": "#132325",
+   "bg": "#eef2f2",
+   "kind": "ui"
+  },
+  {
+   "name": "light: measured-cell halo on fringe negative",
+   "fg": "#ffffff",
+   "bg": "#2b3d41",
+   "kind": "ui"
+  },
+  {
+   "name": "light: measured-cell halo on fringe positive",
+   "fg": "#ffffff",
+   "bg": "#0a5e6b",
+   "kind": "ui"
+  },
+  {
+   "name": "light: selected scene point on raised surface",
+   "fg": "#74548e",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light: other scene points on raised surface",
+   "fg": "#536569",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light: equal line on raised surface",
+   "fg": "#3b4d50",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: primary text on page",
+   "fg": "#e3ecec",
+   "bg": "#0f1516",
+   "kind": "text"
+  },
+  {
+   "name": "dark: primary text on raised surface",
+   "fg": "#e3ecec",
+   "bg": "#162022",
+   "kind": "text"
+  },
+  {
+   "name": "dark: primary text on sunken surface",
+   "fg": "#e3ecec",
+   "bg": "#1d292b",
+   "kind": "text"
+  },
+  {
+   "name": "dark: secondary text on page",
+   "fg": "#b9c8ca",
+   "bg": "#0f1516",
+   "kind": "text"
+  },
+  {
+   "name": "dark: secondary text on raised surface",
+   "fg": "#b9c8ca",
+   "bg": "#162022",
+   "kind": "text"
+  },
+  {
+   "name": "dark: muted text on page",
+   "fg": "#98abae",
+   "bg": "#0f1516",
+   "kind": "text"
+  },
+  {
+   "name": "dark: muted text on sunken surface",
+   "fg": "#98abae",
+   "bg": "#1d292b",
+   "kind": "text"
+  },
+  {
+   "name": "dark: accent text on page",
+   "fg": "#c6b6ea",
+   "bg": "#0f1516",
+   "kind": "text"
+  },
+  {
+   "name": "dark: accent text on raised surface",
+   "fg": "#c6b6ea",
+   "bg": "#162022",
+   "kind": "text"
+  },
+  {
+   "name": "dark: text on accent button",
+   "fg": "#0b1517",
+   "bg": "#c6b6ea",
+   "kind": "text"
+  },
+  {
+   "name": "dark: control border on page",
+   "fg": "#7d9195",
+   "bg": "#0f1516",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: control border on raised surface",
+   "fg": "#7d9195",
+   "bg": "#162022",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: focus ring on page",
+   "fg": "#e3ecec",
+   "bg": "#0f1516",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: measured-cell ring on fringe zero",
+   "fg": "#e3ecec",
+   "bg": "#1d292b",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: measured-cell halo on fringe negative",
+   "fg": "#0f1516",
+   "bg": "#c9d5d7",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: measured-cell halo on fringe positive",
+   "fg": "#0f1516",
+   "bg": "#4fb3c0",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: selected scene point on raised surface",
+   "fg": "#c6b6ea",
+   "bg": "#162022",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: other scene points on raised surface",
+   "fg": "#98abae",
+   "bg": "#162022",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: equal line on raised surface",
+   "fg": "#b9c8ca",
+   "bg": "#162022",
+   "kind": "ui"
+  },
+  {
+   "name": "light: accent text on sunken surface",
+   "fg": "#74548e",
+   "bg": "#e8eeee",
+   "kind": "text"
+  },
+  {
+   "name": "dark: accent text on sunken surface",
+   "fg": "#c6b6ea",
+   "bg": "#1d292b",
+   "kind": "text"
+  }
+ ]
+}

@@ -1,0 +1,672 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "run": "results/extension",
+ "inputs": {
+  "PROTOCOL.md": "58ee93a8586601cec575cfd8b81968245a8b8fa6f2beb9df5c80b2a88438f338",
+  "results/extension-run.json": "115964b8faf4eaec4c9d7d645f001c920b63193c7b0cecdf44c6818d30741e2a",
+  "results/extension/analysis.json": "a716dc2a086ad1a308fe19a6dbf209e5fcc9d47403b674bb1885aa8b79273e42",
+  "results/extension/progress.jsonl": "9ef634172b990317a71fea28ac534a8e9b6c57f28e05ae8cd713af4848dc5902",
+  "results/extension/receipts/scene-10000.json.gz": "f28223c270f211867b750e62554d4e837fe64549467137dc63e07d760c557c00",
+  "results/extension/receipts/scene-10001.json.gz": "796ab96d693d5b4db4c681d5255a2580b39d6fa5955552c8749757868f2591b7",
+  "results/extension/receipts/scene-10002.json.gz": "c9efa075237d087b3fed084ef18fd77139a070198677a68373b61bb13b4d6cfc",
+  "results/extension/receipts/scene-10003.json.gz": "9ec4732a7ba6716fb9ef0b12598d65da7d4c0c36e267256c70118224b5148381",
+  "results/extension/receipts/scene-10004.json.gz": "8b7f072d0b66e532245dd1d06f17b63878be7331c64b0f31947835a79cbbe569",
+  "results/extension/receipts/scene-10005.json.gz": "38584f457b1f8bc8d81890c6bc415f2bdf19a2d9f0cd15d280b8b3aa8b6baeb1",
+  "results/extension/receipts/scene-10006.json.gz": "6f6f50f8ade9843c655b61adf181bbc824ced17092ebd51398190f1f2835cea5",
+  "results/extension/receipts/scene-10007.json.gz": "710631f03d67661bfd3bde434862090fdeabce9a03233f9347007ca7e8ba2f76",
+  "results/extension/receipts/scene-10008.json.gz": "76febab295469190b5608c5501261ef5c6ad9011b7a5df57bfc5451404f581b5",
+  "results/extension/receipts/scene-10009.json.gz": "8d38657df2f45ac5e0ff50cd5ad73592ad9f88c6e2a82fdbfd2d376d4bb7f4e4",
+  "results/extension/receipts/scene-10010.json.gz": "137f4e5a81a73e669cd626a60334a62f5e04b99193129a6f6f7a2eea23b800cb",
+  "results/extension/receipts/scene-10011.json.gz": "978dd3a7d44e56a5fb1024a998a7dc47455598cd0d170335ca0fd4eba40229a5",
+  "results/extension/receipts/scene-10012.json.gz": "052df23e0f8183074f3f4bbf3787ab0da03d995ed27d78e7585398b4976e025d",
+  "results/extension/receipts/scene-10013.json.gz": "2e8b526f0da296b92fc9e2c610c80d0de5dce1a2b967cb9d021ac6a84ceb944b",
+  "results/extension/receipts/scene-10014.json.gz": "562a631480fbe712ff34001633b5beef0d2cb30a24879bfc5b42e681cfdff51d",
+  "results/extension/receipts/scene-10015.json.gz": "11752280683383270bacc28d76989e41b7106015bbd4aff5b20168cb2ac8382e",
+  "results/extension/receipts/scene-10016.json.gz": "3c574fe342aef7865b876cb9c25a798cc72a25aa4e559909ffcef4f04c388afa",
+  "results/extension/receipts/scene-10017.json.gz": "4c72d391ed0ccc0c025dfd2cffd6650d40a75f170184a17bcdac53c7b9e8e0d8",
+  "results/extension/receipts/scene-10018.json.gz": "f15de4734088199ce5fafa73e8066fe6999f67c0ece3d08f16e3bea4ff53a4cb",
+  "results/extension/receipts/scene-10019.json.gz": "33df8b4abe0ecf98b193b3c6cb1771b6ebcbc67a53f6a53c15e627aaa40f5a82",
+  "results/extension/receipts/scene-10020.json.gz": "af14893de9a81db0f12f00ec9f6a27a150014716c8810f4c28e2e2cd308ada1c",
+  "results/extension/receipts/scene-10021.json.gz": "2a003f2e3825312e0c95d979b07159b5516ad23529fee9c97dc6d34ad1ce74a3",
+  "results/extension/receipts/scene-10022.json.gz": "561e92ea2264f5ceaf1c5b7e8d69468ffc905e491b385b48215bd1f13459a37c",
+  "results/extension/receipts/scene-10023.json.gz": "6378ccc632b5fe638f864f4213ebe91f6d06bff7a49fc50dbd4e306bb0182784",
+  "results/extension/receipts/scene-10024.json.gz": "e75418608c1dd679ccfdc2385539ebf004ffde395939f6e3469fbdde390dc09f",
+  "results/extension/receipts/scene-10025.json.gz": "3532cf90f9c1ce486accf6d6198ff2ddd8d6de0db84f97661ec4712c71136c0d",
+  "results/extension/receipts/scene-10026.json.gz": "e4a1d99e87e095cd23cab45ac49ef856da4556657d3d35952d2d83727eee2903",
+  "results/extension/receipts/scene-10027.json.gz": "da317100ee91096a261c8e98f7d912f8b80e2ba72109bd307fcb6d7ab709cb8d",
+  "results/extension/receipts/scene-10028.json.gz": "e7b4eb3fdbfbd5d86ed4578b4e8ebde0a7dcf5268e9093e467ee2ab3e3020b6a",
+  "results/extension/receipts/scene-10029.json.gz": "b87346b4b94dc3d406b8036e35a4a651169f9b9f51086aa8068d7f27e29b95fb",
+  "results/extension/scene-10000.json": "cb84208ab31fadaf50a8223b8c294bcbc4128d17cbbedd0b6c78ad1222e4815a",
+  "results/extension/scene-10000.npz": "63a3cba35a10b815e47b3ccd070c4b9edd0021845f5271173637b5b7e72a8979",
+  "results/extension/scene-10001.json": "145c2e22ce07dfb2c49354ba6867cb2f46fe731ec6ecb0c86dc55fdb1e5bf41c",
+  "results/extension/scene-10001.npz": "2bcdd3f63ea5a170d658d53322ecd02e66064fd7e22390c46b2286c910ef6bcb",
+  "results/extension/scene-10002.json": "a2fa8b350339b857d11ce379808ae8605420b70e18014234ce9eafd779549643",
+  "results/extension/scene-10002.npz": "a15b93e263f6c433b6408057e6d512fca7e50e378f62528c7312e4607544ab6e",
+  "results/extension/scene-10003.json": "3dafe00d430f5540fc79345c824ccd1bd10d0c6b113be0b6d76254e075620f23",
+  "results/extension/scene-10003.npz": "04faee7b62e043c94bd1feef1f863b863755b9c02a4792f5f1b09f035505968f",
+  "results/extension/scene-10004.json": "0d49d7c412a2ef61eb3fe699094e59b600b925b574f72dda18e65dd3e63ee0a0",
+  "results/extension/scene-10004.npz": "38bed1fc25231e3a7b422b5f2f090afdcbc0502976c950aeeb11bad07a437454",
+  "results/extension/scene-10005.json": "a4912cb4864864c4200ac513e4ec56c0fa80ad6fa1717270c96b1333313deaba",
+  "results/extension/scene-10005.npz": "37ea65676d0bb2b2a66bcba6d0831bda10ab35e547af37a8ce61f9a9006f8e96",
+  "results/extension/scene-10006.json": "c78d1b89f38f0abf2a0d7e5a22c72e7f0fceab8e5394a3c3080deeacdb9fc11a",
+  "results/extension/scene-10006.npz": "01b7efb75e8fd93cbbcc73f57363e3704e1198fdafebcb0ea7d962913577e506",
+  "results/extension/scene-10007.json": "6767016a361df27ce5c79506e3895a22248902884dab4bb3b16d2ea69979696a",
+  "results/extension/scene-10007.npz": "332c2b03104c1c275096018a0cea2a0a6aa0eebc87c414582ffce568d9f99f6e",
+  "results/extension/scene-10008.json": "7d3d0aa3d2aa156c5ab9f746e7dcca1b8f7b0087234e2f47203e393edb5cb2fb",
+  "results/extension/scene-10008.npz": "813fa8c2cc4ba3e61465972b231dfef99d0fa4f8379c7cee524862393fa24e3f",
+  "results/extension/scene-10009.json": "76db64cee2864f4db6467e63e935742fa8c018ae3a6af8a310ac6a0247a7cbcd",
+  "results/extension/scene-10009.npz": "b63d0e809b4220abf56761f5433feef03e4e55a0e3d195695b63265c1f5cd4de",
+  "results/extension/scene-10010.json": "69716589f3fbce391c742cc3d0d4970724bff64c2e9052ba445db7265dfc9266",
+  "results/extension/scene-10010.npz": "2689190f412b6168442cf8270b4fe1fb04cef7741118ad407c6e2081945d2dc9",
+  "results/extension/scene-10011.json": "83fd2ed6d6a5ad73ae8eeccbb379f917ca3e5867da69a04c2706ef8298c18ff0",
+  "results/extension/scene-10011.npz": "9aa2f39b6cd9974b1bfaa072695a51f892331bc45ce2063ab608d75726510408",
+  "results/extension/scene-10012.json": "5bb70920a79bd03ec8e4d65837c15da25ac44a1e65413aa5bba1b608d92926f1",
+  "results/extension/scene-10012.npz": "ad213ba130cfcfd40405bd3263e25f9788b9c9da664a4b90592588a8f8ecb5b2",
+  "results/extension/scene-10013.json": "853565e400974803f9d2474e8b10006e5804d6d7a2d716fc52c4b4714aedcdb8",
+  "results/extension/scene-10013.npz": "63ff44aade8875fe1b46f2ffcde734f01ecb21a52cc2b8fa35b777e5fff00544",
+  "results/extension/scene-10014.json": "f25b7e008e4a14d294cdae4861e95d7bbf9cf79c965346d56e465eb3b772a836",
+  "results/extension/scene-10014.npz": "d568b5896de1c8596d8812f7eee1d9553bd7f44607fb7c4912a9579f1df7ea9a",
+  "results/extension/scene-10015.json": "ffbab76134c00130406df5e7e622fde89954ae12caa53ea7dc9d87d8e5713062",
+  "results/extension/scene-10015.npz": "c59046ba06249cfa05c71d3bb76a5fcc571f5da46f530a7c843167aab1e88bf8",
+  "results/extension/scene-10016.json": "20865c13d3a9073c9cd49290cb2826d89731670317faff7197c630512bc735c8",
+  "results/extension/scene-10016.npz": "0ca19299d7e8a9c496f064a8a8af5e91f194ff2a5a0514f26c51a2b930ff4432",
+  "results/extension/scene-10017.json": "31c6458277b1698ed081399b946fc60475e4cc61408cf22fdb8be9fa1f34d078",
+  "results/extension/scene-10017.npz": "23d191509c5a02dd012af0ee24c9e3ed3525f411b8b3b9cbf2ad6d7c4007b355",
+  "results/extension/scene-10018.json": "4ca16a0aeeeac8aaed26ebc3249fe8e94302d10d4e3bf4b20d7eb459a73d8538",
+  "results/extension/scene-10018.npz": "ed7af611270913d7516ba7015d8aa34dd97045fa6ef468792abc08689ec1ab73",
+  "results/extension/scene-10019.json": "2827e5c679bdd00ce52d419deffd8ae3ccf9b4830893a19cb9b68ff36ef11831",
+  "results/extension/scene-10019.npz": "d1231a541303f98fc752937c42aaac76abd598264b2ccc9508977a55705095b5",
+  "results/extension/scene-10020.json": "a38c636aee33e8f49c6e647a90e4b7c39c372d163357bb5216bdbecc7391c585",
+  "results/extension/scene-10020.npz": "e57a73484742e28807d97597b5ebd053f7f9ff12dd200e3b2429dceadf9cb0f5",
+  "results/extension/scene-10021.json": "cdf28b86ce82e843862bdf7ba9dc32f4297fa745810ab78785985aade29386ef",
+  "results/extension/scene-10021.npz": "353837952f7f91411c79c53a423cfa9a58b96d7f53a26c5e848fff85f0732f93",
+  "results/extension/scene-10022.json": "2f38054213a5290150f090c24241ee1fcb973cdd3964825428c561952e83a126",
+  "results/extension/scene-10022.npz": "92753b70d3282d95f802323be19b92724bc34a9cba232fb1b6c1ee122cd5a312",
+  "results/extension/scene-10023.json": "6cedc56e93de2d426979cf725862b0dc8262f63a09c7dcc2b75edac4b73b6964",
+  "results/extension/scene-10023.npz": "1cbcd569b42ba648b396a2660b7b3e97d9e32216bf6488b9437f8b8800ec6547",
+  "results/extension/scene-10024.json": "fe18d82194bd6ddd6c89e403f20e22f02230569538a18fe239fcc5a545402bb5",
+  "results/extension/scene-10024.npz": "a698a4fb1f1841f916719a39daec5229139e1d82a0bbfea0cf6c26e21e0cbe0a",
+  "results/extension/scene-10025.json": "a94d8f922d60a0c72b77ed58baffc0dca5da195fdd6020406402fd2dd682839a",
+  "results/extension/scene-10025.npz": "76ea7d5bb000cee83ddfb89f48dfc035065777af9241fbffdfd3c003bd6a9fd4",
+  "results/extension/scene-10026.json": "c5558ac74c268bdf9c442321bc5ae86c4322e819426db49cefda81a698e64960",
+  "results/extension/scene-10026.npz": "3b77ad9e2b5bc56923ca33e1bf1465f5a70a2e9a50aa44de4005951fd53139e1",
+  "results/extension/scene-10027.json": "cb35ad94f5616afb740659bbd14ffa9282151df1324da2382920f7fd86098b4c",
+  "results/extension/scene-10027.npz": "54bf2d3ee1ceade45369e3e8280efce324ce59b1d5321f40db5d6d35f917ed38",
+  "results/extension/scene-10028.json": "4ee764a1567a57fb5dad8ec249a383364a7c41009d275b7096e1cbcc1122be06",
+  "results/extension/scene-10028.npz": "284d80e818cfcc722974bba007f0aa30cff380d991dea8577b4427546ab71fcd",
+  "results/extension/scene-10029.json": "bbcb982b981b908f1ccd1dbf31f27ce0a1b808d9ab9da366e8d668f0d6c9c8be",
+  "results/extension/scene-10029.npz": "6ce8f9ebe140e4c86ac2fe95e38bfa6ee5ca2aed38caa4e5032bb9006ad8fc46",
+  "results/freeze.json": "49a9d9279b40e540d6e07ab711d6578763a74cf7e838f100b022596b8f17cde6"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "hashes: the 15 sealed files match results/freeze.json",
+   "ok": true,
+   "detail": "15 sealed files; changed []"
+  },
+  {
+   "name": "hashes: every output listed in results/extension-run.json matches its sha256",
+   "ok": true,
+   "detail": "93 listed; mismatched []"
+  },
+  {
+   "name": "hashes: no file in results/extension is missing from the run record",
+   "ok": true,
+   "detail": "92 files on disk; unlisted []"
+  },
+  {
+   "name": "membership: scene records are exactly seeds 10000 to 10029",
+   "ok": true,
+   "detail": "30 scene records; missing []; extra []; orphan files []"
+  },
+  {
+   "name": "membership: K_max 4 arm is exactly seeds 10000 to 10014",
+   "ok": true,
+   "detail": "15 scenes carry near_k4 and knls_k4"
+  },
+  {
+   "name": "membership: every scene has the 5 all-scene methods and both reference arrays",
+   "ok": true,
+   "detail": "missing []"
+  },
+  {
+   "name": "split: cohort seeds are disjoint from the development seeds",
+   "ok": true,
+   "detail": "overlap []"
+  },
+  {
+   "name": "split: dev-run1 scenes lie outside the cohort",
+   "ok": true,
+   "detail": "dev-run1 seeds [1, 2, 3, 4, 5, 6, 7, 8]"
+  },
+  {
+   "name": "split: every scene started after the seal time (finish time minus receipt seconds)",
+   "ok": true,
+   "detail": "started before seal: []"
+  },
+  {
+   "name": "identity: scene JSON seed and settings match the file name and the cohort rule",
+   "ok": true,
+   "detail": "bad []"
+  },
+  {
+   "name": "identity: receipt command, return code and output directory match the cohort rule",
+   "ok": true,
+   "detail": "bad []"
+  },
+  {
+   "name": "identity: one progress line per scene with return code 0",
+   "ok": true,
+   "detail": "30 lines; bad []"
+  },
+  {
+   "name": "regeneration: angles and amplitude magnitudes follow the seed rule",
+   "ok": true,
+   "detail": "bad []"
+  },
+  {
+   "name": "regeneration: saved noiseless response equals the PROTOCOL.md Data formula",
+   "ok": true,
+   "detail": "max abs difference 3.08e-14 over 30 scenes; bad []"
+  },
+  {
+   "name": "regeneration: saved noisy array equals the noiseless response plus sigma_n times the unit noise stream",
+   "ok": true,
+   "detail": "max abs difference 3.08e-14; bad []"
+  },
+  {
+   "name": "metric: every per-scene NRMSE recomputed from the saved estimate and the regenerated truth matches the scene JSON",
+   "ok": true,
+   "detail": "largest relative difference 1.5e-13; bad []"
+  },
+  {
+   "name": "metric: receipt stdout carries the same NRMSE values as the scene JSON",
+   "ok": true,
+   "detail": "bad []"
+  },
+  {
+   "name": "labels: control outputs have rank at most K (resynthesis of K exponentials); NEAR outputs are not exactly rank K",
+   "ok": true,
+   "detail": "violations []"
+  },
+  {
+   "name": "endpoint: recomputed R, interval and decision",
+   "ok": true,
+   "detail": "R 1.364314, 95% interval [1.194118, 1.975679], decision control better, discordant 30 of 30, control failures 1 of 30"
+  },
+  {
+   "name": "reported: analysis.json primary point estimate, counts and verdict equal the recomputation",
+   "ok": true,
+   "detail": "reported R 1.364314466536406, wins NEAR 0 control 30, failures 1, verdict 'control better'"
+  },
+  {
+   "name": "reported: analysis.json 95% interval equals the protocol bootstrap (PCG64 seed 20261201, 10,000 resamples)",
+   "ok": true,
+   "detail": "reported [1.1941178918852198, 1.9756787828749416], recomputed [1.1941178918852193, 1.9756787828749596]"
+  },
+  {
+   "name": "reported: analysis.json secondary means, scene counts, subset ratios and Wilcoxon p equal the recomputation",
+   "ok": true,
+   "detail": "differ: []"
+  },
+  {
+   "name": "reported: run record counts, protocol checks, primary block and target equal the recomputation",
+   "ok": true,
+   "detail": "record cohort {'expected_seeds': 30, 'progress_lines': 30, 'receipts': 30, 'scene_records': 30, 'missing_scene_records': [], 'nonzero_return_codes': [], 'kmax4_scenes_with_near_k4': 15}; protocol checks {'near_k2_cohort_mean': 0.08364029298081141, 'baseline_band': [0.0248, 0.099], 'near_mean_inside_baseline_band': True, 'control_failures_nrmse_above_1_or_nonfinite': 1, 'emac_status_counts': {'optimal': 30}}; target met True"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "label flip: NEAR and control swapped in scene 10005 (arrays, scene JSON and receipt all consistent)",
+   "rejected": true,
+   "failed_checks": [
+    "labels: control outputs have rank at most K (resynthesis of K exponentials); NEAR outputs are not exactly rank K",
+    "reported: analysis.json primary point estimate, counts and verdict equal the recomputation",
+    "reported: analysis.json 95% interval equals the protocol bootstrap (PCG64 seed 20261201, 10,000 resamples)",
+    "reported: analysis.json secondary means, scene counts, subset ratios and Wilcoxon p equal the recomputation",
+    "reported: run record counts, protocol checks, primary block and target equal the recomputation"
+   ]
+  },
+  {
+   "name": "reorder: NEAR results shifted by one scene against the control (arrays, JSON and receipts moved together)",
+   "rejected": true,
+   "failed_checks": [
+    "metric: every per-scene NRMSE recomputed from the saved estimate and the regenerated truth matches the scene JSON",
+    "reported: analysis.json primary point estimate, counts and verdict equal the recomputation",
+    "reported: analysis.json 95% interval equals the protocol bootstrap (PCG64 seed 20261201, 10,000 resamples)",
+    "reported: analysis.json secondary means, scene counts, subset ratios and Wilcoxon p equal the recomputation",
+    "reported: run record counts, protocol checks, primary block and target equal the recomputation"
+   ]
+  },
+  {
+   "name": "score change: NEAR NRMSE of scene 10013 halved in the scene JSON and the receipt",
+   "rejected": true,
+   "failed_checks": [
+    "metric: every per-scene NRMSE recomputed from the saved estimate and the regenerated truth matches the scene JSON"
+   ]
+  },
+  {
+   "name": "score change: NEAR estimate of scene 10000 moved halfway to the truth, scene JSON and receipt rewritten to match",
+   "rejected": true,
+   "failed_checks": [
+    "reported: analysis.json primary point estimate, counts and verdict equal the recomputation",
+    "reported: analysis.json 95% interval equals the protocol bootstrap (PCG64 seed 20261201, 10,000 resamples)",
+    "reported: analysis.json secondary means, scene counts, subset ratios and Wilcoxon p equal the recomputation",
+    "reported: run record counts, protocol checks, primary block and target equal the recomputation"
+   ]
+  },
+  {
+   "name": "score change: reported R in analysis.json multiplied by 0.9",
+   "rejected": true,
+   "failed_checks": [
+    "reported: analysis.json primary point estimate, counts and verdict equal the recomputation"
+   ]
+  },
+  {
+   "name": "membership change: scene 10029 dropped",
+   "rejected": true,
+   "failed_checks": [
+    "membership: scene records are exactly seeds 10000 to 10029",
+    "identity: one progress line per scene with return code 0",
+    "endpoint: recomputed"
+   ]
+  },
+  {
+   "name": "membership change: scene 10029 replaced by development scene 1 relabelled as 10029",
+   "rejected": true,
+   "failed_checks": [
+    "identity: receipt command, return code and output directory match the cohort rule",
+    "regeneration: angles and amplitude magnitudes follow the seed rule",
+    "regeneration: saved noiseless response equals the PROTOCOL.md Data formula",
+    "regeneration: saved noisy array equals the noiseless response plus sigma_n times the unit noise stream",
+    "metric: every per-scene NRMSE recomputed from the saved estimate and the regenerated truth matches the scene JSON",
+    "reported: analysis.json primary point estimate, counts and verdict equal the recomputation",
+    "reported: analysis.json 95% interval equals the protocol bootstrap (PCG64 seed 20261201, 10,000 resamples)",
+    "reported: analysis.json secondary means, scene counts, subset ratios and Wilcoxon p equal the recomputation",
+    "reported: run record counts, protocol checks, primary block and target equal the recomputation"
+   ]
+  },
+  {
+   "name": "membership change: scene 10014 drops its K_max 4 fits",
+   "rejected": true,
+   "failed_checks": [
+    "membership: K_max 4 arm is exactly seeds 10000 to 10014",
+    "reported: analysis.json secondary means, scene counts, subset ratios and Wilcoxon p equal the recomputation",
+    "reported: run record counts, protocol checks, primary block and target equal the recomputation"
+   ]
+  }
+ ],
+ "corruption_note": "Corruptions are applied in memory and checked with every check except the on-disk hash checks, so each rejection comes from recomputation, not from a changed file hash.",
+ "recomputed": {
+  "n_scenes": 30,
+  "seeds": [
+   10000,
+   10001,
+   10002,
+   10003,
+   10004,
+   10005,
+   10006,
+   10007,
+   10008,
+   10009,
+   10010,
+   10011,
+   10012,
+   10013,
+   10014,
+   10015,
+   10016,
+   10017,
+   10018,
+   10019,
+   10020,
+   10021,
+   10022,
+   10023,
+   10024,
+   10025,
+   10026,
+   10027,
+   10028,
+   10029
+  ],
+  "primary_endpoint": 1.3643144665364073,
+  "ci95": [
+   1.1941178918852193,
+   1.9756787828749596
+  ],
+  "near_wins": 0,
+  "control_wins": 30,
+  "discordant": 30,
+  "control_failures": 1,
+  "decision": "control better",
+  "target_met": true,
+  "near_k2_inside_baseline_band": true,
+  "means": {
+   "benchmark_full_noisy": {
+    "mean": 0.08144832280144075,
+    "n": 30
+   },
+   "near_k2": {
+    "mean": 0.08364029298081133,
+    "n": 30
+   },
+   "near_without_reg": {
+    "mean": 0.9549069039980516,
+    "n": 30
+   },
+   "knls_k2": {
+    "mean": 0.06130572901799495,
+    "n": 30
+   },
+   "emac": {
+    "mean": 0.2644108035214819,
+    "n": 30
+   },
+   "near_k4": {
+    "mean": 0.1583872490483105,
+    "n": 15
+   },
+   "knls_k4": {
+    "mean": 0.11853929790683906,
+    "n": 15
+   }
+  },
+  "kmax4_subset": {
+   "n": 15,
+   "near_k4_over_near_k2": [
+    1.2905314123049316,
+    1.1878337649636648,
+    1.9625692960634014
+   ],
+   "knls_k4_over_knls_k2": [
+    1.1917716175870787,
+    1.0433458709164563,
+    2.2185924925751723
+   ],
+   "near_k4_over_knls_k4": [
+    1.3361581504623745,
+    1.130622386599142,
+    1.74256383746519
+   ]
+  },
+  "wilcoxon_p_two_sided": 1.862645149230957e-09,
+  "near_k2_seconds_mean": 126.77293333333336,
+  "emac_status_counts": {
+   "optimal": 30
+  },
+  "ratio_per_scene_min_median_max": [
+   1.0981952035494043,
+   1.8071609486353144,
+   2.6152917244738876
+  ],
+  "largest_share_scene": {
+   "seed": 10013,
+   "share_of_near_sum": 0.5245893843909272,
+   "share_of_control_sum": 0.6517100819624668,
+   "slowest_spatial_frequency_rad_per_step": {
+    "target": 1,
+    "theta_deg": 21.92656055525665,
+    "phi_deg": -0.6962911121076765,
+    "max_abs_frequency": 0.0354158568404772
+   }
+  },
+  "n_receipts": 30,
+  "n_progress_lines": 30,
+  "receipt_seconds_min_max": [
+   114.45,
+   322.131
+  ]
+ },
+ "recomputed_per_scene_nrmse": {
+  "10000": {
+   "benchmark_full_noisy": 0.09213647406374359,
+   "near_k2": 0.036797752645740894,
+   "near_without_reg": 1.030825722880092,
+   "knls_k2": 0.03056939788238737,
+   "emac": 0.2122297799121974,
+   "near_k4": 0.05094312928166226,
+   "knls_k4": 0.054115359509984244
+  },
+  "10001": {
+   "benchmark_full_noisy": 0.08125229040207314,
+   "near_k2": 0.042161531396776274,
+   "near_without_reg": 1.005596933473348,
+   "knls_k2": 0.021243113977563195,
+   "emac": 0.21513480423179876,
+   "near_k4": 0.06420335567203901,
+   "knls_k4": 0.05087138401676181
+  },
+  "10002": {
+   "benchmark_full_noisy": 0.06961097070084545,
+   "near_k2": 0.04097756871029141,
+   "near_without_reg": 0.8730305138442953,
+   "knls_k2": 0.018947128284288767,
+   "emac": 0.1447192017477801,
+   "near_k4": 0.046423366293398195,
+   "knls_k4": 0.03997561954706328
+  },
+  "10003": {
+   "benchmark_full_noisy": 0.05284660957480087,
+   "near_k2": 0.025663417438502117,
+   "near_without_reg": 0.4593832479623636,
+   "knls_k2": 0.019178740106321954,
+   "emac": 0.14553744443639308,
+   "near_k4": 0.03204338888312055,
+   "knls_k4": 0.033809501620456726
+  },
+  "10004": {
+   "benchmark_full_noisy": 0.04687568105778798,
+   "near_k2": 0.01656359643958665,
+   "near_without_reg": 1.01910953883678,
+   "knls_k2": 0.01302506987659034,
+   "emac": 0.3747827203755651,
+   "near_k4": 0.026808732407675295,
+   "knls_k4": 0.027077086181410016
+  },
+  "10005": {
+   "benchmark_full_noisy": 0.052509923164132215,
+   "near_k2": 0.03794820711851969,
+   "near_without_reg": 1.045567475632002,
+   "knls_k2": 0.01673705909070778,
+   "emac": 0.12755151216705457,
+   "near_k4": 0.17195999392973027,
+   "knls_k4": 0.03407310446797808
+  },
+  "10006": {
+   "benchmark_full_noisy": 0.0530861369518039,
+   "near_k2": 0.027740644636575783,
+   "near_without_reg": 0.8085908107224953,
+   "knls_k2": 0.01802188399208506,
+   "emac": 0.14026688697643702,
+   "near_k4": 0.034365800924233886,
+   "knls_k4": 0.0335453229530166
+  },
+  "10007": {
+   "benchmark_full_noisy": 0.131944689370313,
+   "near_k2": 0.0625917642653056,
+   "near_without_reg": 1.025688842390641,
+   "knls_k2": 0.028619380969040754,
+   "emac": 0.2963095896225841,
+   "near_k4": 0.08942977988378684,
+   "knls_k4": 0.07347859189636216
+  },
+  "10008": {
+   "benchmark_full_noisy": 0.11723638438406497,
+   "near_k2": 0.0463995744337461,
+   "near_without_reg": 0.9729843158945514,
+   "knls_k2": 0.0314614119575789,
+   "emac": 0.34309474256445943,
+   "near_k4": 0.06969826793697756,
+   "knls_k4": 0.06049329078937532
+  },
+  "10009": {
+   "benchmark_full_noisy": 0.05999165758630163,
+   "near_k2": 0.03294205866102356,
+   "near_without_reg": 1.082552141545631,
+   "knls_k2": 0.01291559500922978,
+   "emac": 0.1507550872616724,
+   "near_k4": 0.05658431385343304,
+   "knls_k4": 0.03549201793758253
+  },
+  "10010": {
+   "benchmark_full_noisy": 0.10628299642130484,
+   "near_k2": 0.0663620709384904,
+   "near_without_reg": 1.02180114039547,
+   "knls_k2": 0.036513609095243954,
+   "emac": 0.42998040165272905,
+   "near_k4": 0.07218306497141685,
+   "knls_k4": 0.06202699103986025
+  },
+  "10011": {
+   "benchmark_full_noisy": 0.08469226042638962,
+   "near_k2": 0.03803644302630509,
+   "near_without_reg": 1.049324997558691,
+   "knls_k2": 0.014543862419002913,
+   "emac": 0.21246281430011504,
+   "near_k4": 0.05548680439774867,
+   "knls_k4": 0.042908169654025025
+  },
+  "10012": {
+   "benchmark_full_noisy": 0.04499855478567058,
+   "near_k2": 0.015555087944197736,
+   "near_without_reg": 1.0156366208460947,
+   "knls_k2": 0.011754495330262692,
+   "emac": 0.4380963647051498,
+   "near_k4": 0.03176861267271966,
+   "knls_k4": 0.023352347312746994
+  },
+  "10013": {
+   "benchmark_full_noisy": 0.06835715544599748,
+   "near_k2": 1.3163042941524181,
+   "near_without_reg": 0.6431334119406968,
+   "knls_k2": 1.1986068504925882,
+   "emac": 0.5360709742784151,
+   "near_k4": 1.5386439184205833,
+   "knls_k4": 1.1724136984323357
+  },
+  "10014": {
+   "benchmark_full_noisy": 0.06088299497013349,
+   "near_k2": 0.03490981006143981,
+   "near_without_reg": 1.0344249537673325,
+   "knls_k2": 0.01983405310132401,
+   "emac": 0.17085808989810095,
+   "near_k4": 0.035266206196132036,
+   "knls_k4": 0.03445698324362729
+  },
+  "10015": {
+   "benchmark_full_noisy": 0.03936448578581137,
+   "near_k2": 0.032878085415306534,
+   "near_without_reg": 0.923347804581849,
+   "knls_k2": 0.015447588674361678,
+   "emac": 0.24396517139486187
+  },
+  "10016": {
+   "benchmark_full_noisy": 0.06640509635199028,
+   "near_k2": 0.0237260828413213,
+   "near_without_reg": 1.0388876620499081,
+   "knls_k2": 0.014372836283333964,
+   "emac": 0.18731489087612152
+  },
+  "10017": {
+   "benchmark_full_noisy": 0.058595634468730784,
+   "near_k2": 0.0334345623087427,
+   "near_without_reg": 1.1089811554856883,
+   "knls_k2": 0.021307082256583475,
+   "emac": 0.18136719604316862
+  },
+  "10018": {
+   "benchmark_full_noisy": 0.06475230741874932,
+   "near_k2": 0.021655818991001226,
+   "near_without_reg": 0.5175697826456636,
+   "knls_k2": 0.012766936351242542,
+   "emac": 0.15077812232698098
+  },
+  "10019": {
+   "benchmark_full_noisy": 0.04557511777088789,
+   "near_k2": 0.03516230826422889,
+   "near_without_reg": 0.9817585091178055,
+   "knls_k2": 0.014760901210456704,
+   "emac": 0.14785895944994157
+  },
+  "10020": {
+   "benchmark_full_noisy": 0.06380647493324927,
+   "near_k2": 0.026193157173098336,
+   "near_without_reg": 1.0732909685627103,
+   "knls_k2": 0.011119309370683141,
+   "emac": 0.17875410848201503
+  },
+  "10021": {
+   "benchmark_full_noisy": 0.1546440230485052,
+   "near_k2": 0.07316794019519962,
+   "near_without_reg": 1.0898489963115081,
+   "knls_k2": 0.04766928160682619,
+   "emac": 0.30154185845585035
+  },
+  "10022": {
+   "benchmark_full_noisy": 0.06683726374853179,
+   "near_k2": 0.026851566028254708,
+   "near_without_reg": 1.0301736833043345,
+   "knls_k2": 0.01463151223646086,
+   "emac": 0.17103081678780332
+  },
+  "10023": {
+   "benchmark_full_noisy": 0.13469353010803403,
+   "near_k2": 0.07542148556495029,
+   "near_without_reg": 1.0024653717911125,
+   "knls_k2": 0.04531270005581465,
+   "emac": 0.3932758851792903
+  },
+  "10024": {
+   "benchmark_full_noisy": 0.08997222143743827,
+   "near_k2": 0.04144620690416909,
+   "near_without_reg": 1.0160946024296345,
+   "knls_k2": 0.023065899848611113,
+   "emac": 0.16800408299179015
+  },
+  "10025": {
+   "benchmark_full_noisy": 0.04040659649640342,
+   "near_k2": 0.0215684106349102,
+   "near_without_reg": 0.989860241215823,
+   "knls_k2": 0.012088744157822356,
+   "emac": 0.10301147855732143
+  },
+  "10026": {
+   "benchmark_full_noisy": 0.13363980987167262,
+   "near_k2": 0.08113326504853952,
+   "near_without_reg": 0.9399216614875896,
+   "knls_k2": 0.036808081549324995,
+   "emac": 0.28569524531422397
+  },
+  "10027": {
+   "benchmark_full_noisy": 0.10562720185826144,
+   "near_k2": 0.04354021298122514,
+   "near_without_reg": 1.0383330086335218,
+   "knls_k2": 0.02070912258055688,
+   "emac": 0.21982492290794436
+  },
+  "10028": {
+   "benchmark_full_noisy": 0.16900889350240436,
+   "near_k2": 0.09970022960145199,
+   "near_without_reg": 1.035328916765775,
+   "knls_k2": 0.044320989612574455,
+   "emac": 0.695946947831855
+  },
+  "10029": {
+   "benchmark_full_noisy": 0.08741624793718988,
+   "near_k2": 0.03237563560302112,
+   "near_without_reg": 0.7736940878681416,
+   "knls_k2": 0.01281923316097988,
+   "emac": 0.5661040049148367
+  }
+ },
+ "sources": [
+  "PROTOCOL.md (Data, Evaluation cohort, Primary endpoint, Analysis plan, Validation scope)",
+  "paper Appendix C.1.2 NRMSE: mean over scenes of ||Y_hat - Y||_F / ||Y||_F"
+ ],
+ "validator_sha256": "a4f90d5fb5e499b67dccaf00d6e93025dac90644c2d38617efdaa3dac9d7e5b9",
+ "independence_note": "Written by an agent that did not write src/ or scripts/; it imports neither. The computations use PROTOCOL.md, the paper's Appendix C.1.2 and the raw run files only. Not blind to the claimed direction: the stage card required reading CONTINUATION.md first, and its stage 9 entry states the reported R, interval and verdict. analysis.json and the run record are read only for the reported-versus-recomputed checks and the hash check. PROTOCOL.md fixes the two PCG64 streams but not the draw order inside them; the order used in regenerate() was found by matching scene 10000's stored angles and then has to hold for every scene. scripts/run_extension.py and scripts/runlib.py (runner only, no metric code) were read before this file was written, to start the rerun; scripts/analyze.py was read after the recomputation matched, and canonical() was then added to accept its longer inconclusive and failure verdict strings."
+}

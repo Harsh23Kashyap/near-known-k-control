@@ -1,0 +1,12 @@
+{
+ "ratio_mean_nrmse_near_over_control": 1.364314466536406,
+ "ci95": [
+  1.1941178918852198,
+  1.9756787828749416
+ ],
+ "margin": 1.1,
+ "near_wins": 0,
+ "control_wins": 30,
+ "control_failures": 1,
+ "verdict": "control better"
+}

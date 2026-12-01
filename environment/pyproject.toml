@@ -1,0 +1,16 @@
+[project]
+name = "study-005-near-env"
+version = "0.1.0"
+description = "Pinned environment for the NEAR simulation reproduction and its K-informed control"
+requires-python = "==3.11.*"
+dependencies = [
+    "numpy==2.4.6",
+    "scipy==1.17.1",
+    "torch==2.15.0",
+    "cvxpy==1.9.4",
+    "scs==3.3.2",
+    "pytest==9.2.0",
+]
+
+[tool.uv]
+package = false

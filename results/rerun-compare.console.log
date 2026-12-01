@@ -1,0 +1,10 @@
+matched | 456 fields compared | 0 differences
+  benchmark_full_noisy: {'rule': 'abs 1e-12', 'n': 30, 'identical': 30, 'max_difference': 0.0}
+  emac: {'rule': 'abs 0.001', 'n': 30, 'identical': 30, 'max_difference': 0.0, 'identical_arrays': 30}
+  knls_k2: {'rule': 'abs 1e-09', 'n': 30, 'identical': 30, 'max_difference': 0.0, 'identical_arrays': 30}
+  knls_k4: {'rule': 'abs 1e-09', 'n': 15, 'identical': 15, 'max_difference': 0.0, 'identical_arrays': 15}
+  near_k2: {'rule': 'rel 0.01', 'n': 30, 'identical': 30, 'max_difference': 0.0, 'identical_arrays': 30}
+  near_k4: {'rule': 'rel 0.01', 'n': 15, 'identical': 15, 'max_difference': 0.0, 'identical_arrays': 15}
+  near_without_reg: {'rule': 'rel 0.01', 'n': 30, 'identical': 30, 'max_difference': 0.0, 'identical_arrays': 30}
+  original {'n_scenes': 30, 'primary_endpoint': 1.3643144665364073, 'ci95': [1.1941178918852193, 1.9756787828749596], 'decision': 'control better', 'near_wins': 0, 'control_wins': 30, 'control_failures': 1, 'target_met': True}
+  rerun    {'n_scenes': 30, 'primary_endpoint': 1.3643144665364073, 'ci95': [1.1941178918852193, 1.9756787828749596], 'decision': 'control better', 'near_wins': 0, 'control_wins': 30, 'control_failures': 1, 'target_met': True}

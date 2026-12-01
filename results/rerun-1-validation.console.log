@@ -1,0 +1,29 @@
+PASS validation results/rerun-1 -> results/rerun-1-validation.json
+  ok   hashes: the 15 sealed files match results/freeze.json | 15 sealed files; changed []
+  ok   membership: scene records are exactly seeds 10000 to 10029 | 30 scene records; missing []; extra []; orphan files []
+  ok   membership: K_max 4 arm is exactly seeds 10000 to 10014 | 15 scenes carry near_k4 and knls_k4
+  ok   membership: every scene has the 5 all-scene methods and both reference arrays | missing []
+  ok   split: cohort seeds are disjoint from the development seeds | overlap []
+  ok   split: dev-run1 scenes lie outside the cohort | dev-run1 seeds [1, 2, 3, 4, 5, 6, 7, 8]
+  ok   split: every scene started after the seal time (finish time minus receipt seconds) | started before seal: []
+  ok   identity: scene JSON seed and settings match the file name and the cohort rule | bad []
+  ok   identity: receipt command, return code and output directory match the cohort rule | bad []
+  ok   identity: one progress line per scene with return code 0 | 30 lines; bad []
+  ok   regeneration: angles and amplitude magnitudes follow the seed rule | bad []
+  ok   regeneration: saved noiseless response equals the PROTOCOL.md Data formula | max abs difference 3.08e-14 over 30 scenes; bad []
+  ok   regeneration: saved noisy array equals the noiseless response plus sigma_n times the unit noise stream | max abs difference 3.08e-14; bad []
+  ok   metric: every per-scene NRMSE recomputed from the saved estimate and the regenerated truth matches the scene JSON | largest relative difference 1.5e-13; bad []
+  ok   metric: receipt stdout carries the same NRMSE values as the scene JSON | bad []
+  ok   labels: control outputs have rank at most K (resynthesis of K exponentials); NEAR outputs are not exactly rank K | violations []
+  ok   endpoint: recomputed R, interval and decision | R 1.364314, 95% interval [1.194118, 1.975679], decision control better, discordant 30 of 30, control failures 1 of 30
+  ok   reported: analysis.json primary point estimate, counts and verdict equal the recomputation | reported R 1.364314466536406, wins NEAR 0 control 30, failures 1, verdict 'control better'
+  ok   reported: analysis.json 95% interval equals the protocol bootstrap (PCG64 seed 20261201, 10,000 resamples) | reported [1.1941178918852198, 1.9756787828749416], recomputed [1.1941178918852193, 1.9756787828749596]
+  ok   reported: analysis.json secondary means, scene counts, subset ratios and Wilcoxon p equal the recomputation | differ: []
+  rejected label flip: NEAR and control swapped in scene 10005 (arrays, scene JSON and receipt all consistent) | labels: control outputs have rank at most K (resynthesis of K exponentials); NEAR outputs are not exactly rank K, reported: analysis.json primary point estimate, counts and verdict equal the recomputa
+  rejected reorder: NEAR results shifted by one scene against the control (arrays, JSON and receipts moved together) | metric: every per-scene NRMSE recomputed from the saved estimate and the regenerated truth matches the scene JSON, reported: analysis.json primary point estimate, counts and verdict equal the recomput
+  rejected score change: NEAR NRMSE of scene 10013 halved in the scene JSON and the receipt | metric: every per-scene NRMSE recomputed from the saved estimate and the regenerated truth matches the scene JSON
+  rejected score change: NEAR estimate of scene 10000 moved halfway to the truth, scene JSON and receipt rewritten to match | reported: analysis.json primary point estimate, counts and verdict equal the recomputation, reported: analysis.json 95% interval equals the protocol bootstrap (PCG64 seed 20261201, 10,000 resamples), 
+  rejected score change: reported R in analysis.json multiplied by 0.9 | reported: analysis.json primary point estimate, counts and verdict equal the recomputation
+  rejected membership change: scene 10029 dropped | membership: scene records are exactly seeds 10000 to 10029, identity: one progress line per scene with return code 0, endpoint: recomputed
+  rejected membership change: scene 10029 replaced by development scene 1 relabelled as 10029 | identity: receipt command, return code and output directory match the cohort rule, regeneration: angles and amplitude magnitudes follow the seed rule, regeneration: saved noiseless response equals the
+  rejected membership change: scene 10014 drops its K_max 4 fits | membership: K_max 4 arm is exactly seeds 10000 to 10014, reported: analysis.json secondary means, scene counts, subset ratios and Wilcoxon p equal the recomputation

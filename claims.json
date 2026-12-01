@@ -1,0 +1,468 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On 30 simulated scenes generated after the protocol was frozen, NEAR's mean NRMSE was 1.364 times that of a classical fit given the same 64 samples and the same number of targets (95% paired bootstrap interval 1.194 to 1.976).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/primary/ratio_mean_nrmse_near_over_control",
+    "results/extension/analysis.json#/primary/ci95",
+    "results/extension-validation.json#/recomputed/primary_endpoint",
+    "results/extension-validation.json#/recomputed/ci95"
+   ],
+   "display_values": [
+    "30",
+    "1.364",
+    "64",
+    "95",
+    "1.194",
+    "1.976"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The interval lies entirely above the 1.10 equivalence margin, so the protocol's decision is that the control is better.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/primary/verdict",
+    "results/extension/analysis.json#/primary/margin",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "1.10"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The control's NRMSE was lower than NEAR's by more than 1% in 30 of 30 scenes; the protocol required at least 10 discordant scenes.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/primary/control_wins",
+    "results/extension-validation.json#/recomputed/discordant",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "1",
+    "30",
+    "30",
+    "10"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Mean NRMSE over the 30 scenes was 0.0836 for NEAR and 0.0613 for the control.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/means/near_k2/mean",
+    "results/extension-validation.json#/recomputed/means/knls_k2/mean"
+   ],
+   "display_values": [
+    "30",
+    "0.0836",
+    "0.0613"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Per-scene ratios of NEAR's NRMSE to the control's ran from 1.098 to 2.615, with a median of 1.807 over 30 scenes.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/ratio_per_scene_min_median_max"
+   ],
+   "display_values": [
+    "1.098",
+    "2.615",
+    "1.807",
+    "30"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The setting is the paper's own simulation: 2 targets, 20 dB SNR per target, and 64 of the 400 entries of a 20 x 20 virtual array observed (8 x 8 sampling).",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md",
+    "results/freeze.json"
+   ],
+   "display_values": [
+    "2",
+    "20",
+    "64",
+    "400",
+    "20",
+    "20",
+    "8",
+    "8"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "The control fits K two-dimensional complex exponentials by least squares (periodogram peaks, up to 5 RELAX cycles, Levenberg-Marquardt refinement) from the same 64 noisy samples and the same K that NEAR gets, and it is given no noise level.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md",
+    "src/knls.py"
+   ],
+   "display_values": [
+    "5",
+    "64"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "NEAR ran in its released code configuration (commit 87138ec): L1 loss, inputs in [0, 1], 5,000 warm-up and 25,000 adaptation steps, learning rates multiplied by 0.1 from step 20,001, and K_max = 2.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md",
+    "src/near_model.py"
+   ],
+   "display_values": [
+    "0",
+    "1",
+    "5,000",
+    "25,000",
+    "0.1",
+    "20,001",
+    "2"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "In the paper's simulation tables NEAR is the only method told the number of targets; its model-based baseline, EMaC, is not, and the paper does not compare NEAR with a classical estimator that is.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md",
+    "GAP.md",
+    "SOURCES.md"
+   ],
+   "display_values": []
+  },
+  {
+   "id": "C10",
+   "text": "In this cohort NEAR's mean NRMSE (0.0836) sits slightly above the noisy full array's (0.0814); the paper's Table 1 reports NEAR below it (0.0495 against 0.0825).",
+   "label": "actual local execution",
+   "sensitive": true,
+   "evidence": [
+    "results/extension-validation.json#/recomputed/means/near_k2/mean",
+    "results/extension-validation.json#/recomputed/means/benchmark_full_noisy/mean",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "0.0836",
+    "0.0814",
+    "1",
+    "0.0495",
+    "0.0825"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "On the 8 development scenes before the freeze, NEAR averaged 0.0443 and the noisy full array 0.0885, the paper's ordering.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/baseline/dev-run1/summary.json#/mean_nrmse/near_k2",
+    "results/baseline/dev-run1/summary.json#/mean_nrmse/benchmark_full_noisy",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "8",
+    "0.0443",
+    "0.0885"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "One scene, seed 10013, holds 52.5% of NEAR's NRMSE sum and 65.2% of the control's; its second target sits at elevation -0.696 degrees.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/largest_share_scene"
+   ],
+   "display_values": [
+    "10013",
+    "52.5",
+    "65.2",
+    "0.696"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "On scene 10013 both methods that are told K exceed an NRMSE of 1 (NEAR 1.3163, control 1.1986), while the noisy full array reaches 0.0684 and EMaC 0.5361; the cause was not investigated.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/scene-10013.json#/nrmse"
+   ],
+   "display_values": [
+    "10013",
+    "1",
+    "1.3163",
+    "1.1986",
+    "0.0684",
+    "0.5361"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "Post hoc and outside the protocol, leaving out scene 10013 gives a ratio of 1.862 over 29 scenes (interval 1.721 to 2.010), with NEAR at 0.0411, the control at 0.0221 and the noisy full array at 0.0819.",
+   "label": "authored diagnostic",
+   "evidence": [
+    "results/posthoc-without-10013.json#/without_dropped"
+   ],
+   "display_values": [
+    "10013",
+    "1.862",
+    "29",
+    "1.721",
+    "2.010",
+    "0.0411",
+    "0.0221",
+    "0.0819"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "The control's NRMSE was above 1.0 on 1 of 30 scenes (3%), under the protocol's 10% cap, so the comparison stands.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/public/extension-run.json#/protocol_checks/control_failures_nrmse_above_1_or_nonfinite",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "1.0",
+    "1",
+    "30",
+    "3",
+    "10"
+   ]
+  },
+  {
+   "id": "C16",
+   "text": "Descriptive means over 30 scenes: noisy full array 0.0814, EMaC 0.2644, NEAR without its regularizer 0.9549.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/means/benchmark_full_noisy/mean",
+    "results/extension-validation.json#/recomputed/means/emac/mean",
+    "results/extension-validation.json#/recomputed/means/near_without_reg/mean"
+   ],
+   "display_values": [
+    "30",
+    "0.0814",
+    "0.2644",
+    "0.9549"
+   ]
+  },
+  {
+   "id": "C17",
+   "text": "EMaC ran with CVXPY 1.9.4 and SCS 3.3.2 in place of the paper's CVX; SCS reported an optimal status on 30 of 30 scenes, and the mean of 0.2644 is above the paper's 0.1889.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/emac_status_counts",
+    "results/extension-validation.json#/recomputed/means/emac/mean",
+    "BASELINE_FIDELITY.md",
+    "environment/uv.lock"
+   ],
+   "display_values": [
+    "1.9.4",
+    "3.3.2",
+    "30",
+    "30",
+    "0.2644",
+    "0.1889"
+   ]
+  },
+  {
+   "id": "C18",
+   "text": "With K over-specified on a 15-scene subset (K_max = 4 for NEAR, K = 4 for the control, true K = 2), NEAR's mean NRMSE was 1.336 times the control's (interval 1.131 to 1.743); this is descriptive, not a test.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/secondary/kmax4_subset/near_k4_over_knls_k4"
+   ],
+   "display_values": [
+    "15",
+    "4",
+    "4",
+    "2",
+    "1.336",
+    "1.131",
+    "1.743"
+   ]
+  },
+  {
+   "id": "C19",
+   "text": "Over-specifying K raised the mean NRMSE by a factor of 1.291 for NEAR (interval 1.188 to 1.963) and 1.192 for the control (1.043 to 2.219) on the same 15 scenes.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/secondary/kmax4_subset/near_k4_over_near_k2",
+    "results/extension/analysis.json#/secondary/kmax4_subset/knls_k4_over_knls_k2"
+   ],
+   "display_values": [
+    "1.291",
+    "1.188",
+    "1.963",
+    "1.192",
+    "1.043",
+    "2.219",
+    "15"
+   ]
+  },
+  {
+   "id": "C20",
+   "text": "A NEAR fit took 126.8 s on one CPU thread (mean of 30 fits); a control fit took 0.03 s (mean of 30).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/secondary/near_k2_seconds_mean",
+    "results/posthoc-without-10013.json#/control_seconds_mean_all_scenes"
+   ],
+   "display_values": [
+    "126.8",
+    "30",
+    "0.03",
+    "30"
+   ]
+  },
+  {
+   "id": "C21",
+   "text": "A Wilcoxon signed-rank test on the per-scene differences gave p = 1.9e-9; it is descriptive, and the decision rests on the interval.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/analysis.json#/secondary/wilcoxon_p_two_sided"
+   ],
+   "display_values": [
+    "1.9e-9"
+   ]
+  },
+  {
+   "id": "C22",
+   "text": "A separately written validator that imports none of the study's code recomputed every number from the saved outputs: 23 of 23 checks passed and 8 of 8 planted corruptions were rejected.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/passed",
+    "results/extension-validation.json#/checks",
+    "results/extension-validation.json#/corruption_tests"
+   ],
+   "display_values": [
+    "23",
+    "23",
+    "8",
+    "8"
+   ]
+  },
+  {
+   "id": "C23",
+   "text": "The validator is not blind: it was written after its author had read the run's numbers.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/independence_note"
+   ],
+   "display_values": []
+  },
+  {
+   "id": "C24",
+   "text": "A clean rerun in a freshly built environment on the same laptop matched the first run: 456 fields compared, 0 differences, and every per-scene NRMSE bitwise identical.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/public/rerun.json#/matched",
+    "results/public/rerun.json#/compared",
+    "results/public/rerun.json#/differences",
+    "results/public/rerun.json#/per_method"
+   ],
+   "display_values": [
+    "456",
+    "0"
+   ]
+  },
+  {
+   "id": "C25",
+   "text": "The rerun shows the run is deterministic on this machine; it has not been reproduced on another machine.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/public/rerun.json#/environment"
+   ],
+   "display_values": []
+  },
+  {
+   "id": "C26",
+   "text": "The 30 cohort scenes (seeds 10000 to 10029) were first generated after the protocol was sealed; the 8 development scenes used seeds 1 to 8.",
+   "label": "locally frozen",
+   "evidence": [
+    "results/freeze.json",
+    "results/exposure-ledger.md",
+    "results/extension-validation.json#/checks"
+   ],
+   "display_values": [
+    "30",
+    "10000",
+    "10029",
+    "8",
+    "1",
+    "8"
+   ]
+  },
+  {
+   "id": "C27",
+   "text": "This is the outcome the protocol predicted if knowing K is enough to match NEAR; it does not show which part of NEAR produces its lead over EMaC.",
+   "label": "actual local execution",
+   "evidence": [
+    "PROTOCOL.md",
+    "results/extension/analysis.json#/primary/verdict"
+   ],
+   "display_values": []
+  },
+  {
+   "id": "C28",
+   "text": "Not run: NEAR in the paper-text configuration (squared L2 loss, inputs in (-1, 1], no learning-rate step), SIREN and NeRF2, the other cells of Tables 1 to 3, Figures 2 and 3, K_max below the true K, a simulation with model mismatch, and the real-radar experiments, whose data is not released.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md",
+    "IDEAS.md"
+   ],
+   "display_values": [
+    "1",
+    "3",
+    "2"
+   ]
+  },
+  {
+   "id": "C29",
+   "text": "The scenes come from a generator this study wrote from the paper's Appendix C.1.1, because the released repository has no data generator.",
+   "label": "locally frozen",
+   "evidence": [
+    "BASELINE_FIDELITY.md",
+    "src/near_sim.py",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "C.1.1"
+   ]
+  },
+  {
+   "id": "C30",
+   "text": "No scene run failed: 30 of 30 exited with code 0 in the first run and 30 of 30 in the rerun, so the protocol needed no amendment.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/public/extension-run.json#/runner_log",
+    "results/extension-runner.log",
+    "results/rerun-1-runner.log"
+   ],
+   "display_values": [
+    "30",
+    "30",
+    "0",
+    "30",
+    "30"
+   ]
+  },
+  {
+   "id": "C31",
+   "text": "The baseline run on the 8 development scenes was within the tolerance written before it.",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md",
+    "results/baseline/BASELINE_FIDELITY.pre-run.sha256",
+    "results/baseline/dev-run1/summary.json"
+   ],
+   "display_values": [
+    "8"
+   ]
+  }
+ ]
+}

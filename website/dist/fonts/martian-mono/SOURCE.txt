@@ -1,0 +1,12 @@
+Font: Martian Mono
+Designer: Roman Shamin, Evil Martians
+Licence: SIL Open Font License 1.1 (ofl/)
+Licence files: LICENSE
+Source: https://fonts.google.com/specimen/Martian+Mono
+CSS2 request: https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap
+Retrieved: 2026-12-01 (UTC)
+Files:
+  martian-mono-normal-100-800-75-112.5-latin.woff2  (normal 100 800, latin)
+  LICENSE  (licence)
+
+Licence reminder: keep the licence file with the fonts; do not sell the fonts on their own.

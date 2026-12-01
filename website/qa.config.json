@@ -1,0 +1,20 @@
+{
+  "base": "/near-study/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["near-bench"],
+  "colorSchemes": ["light", "dark"],
+  "steps": [
+    {"name": "open scene 10013", "actions": [{"click": ".lead-actions a.button.primary"}, {"select": ["#scene", "10013"]}, {"wait": 400}], "expect": [{"text": ["#ratio-readout", "^1\\.098$"]}, {"text": ["#scene-table-caption", "Scene 10013"]}]},
+    {"name": "compare NEAR with EMaC", "actions": [{"select": ["#method-b", "emac"]}, {"wait": 400}], "expect": [{"text": ["#pair-label", "NEAR / EMaC, scene 10013"]}, {"count": ["#scene-table tr.in-pair", 2]}]},
+    {"name": "step to the 64 samples", "actions": [{"click": "[data-step='2']"}, {"wait": 400}], "expect": [{"text": ["#step-label", "64 noisy samples"]}, {"text": ["#playstate", "Step 2 of 4"]}]},
+    {"name": "play and pause the replay", "actions": [{"click": "#play"}, {"wait": 1900}, {"click": "#pause"}, {"wait": 400}], "expect": [{"text": ["#playstate", "^Paused, step 3 of 4$"]}]},
+    {"name": "reset the replay", "actions": [{"click": "#reset"}, {"wait": 400}], "expect": [{"text": ["#playstate", "^Step 1 of 4$"]}, {"text": ["#play", "^Play$"]}]},
+    {"name": "back to the control on scene 10024", "actions": [{"select": ["#method-b", "knls_k2"]}, {"select": ["#scene", "10024"]}, {"click": "[data-step='4']"}, {"wait": 400}], "expect": [{"text": ["#pair-label", "NEAR / K-informed fit \\(control\\), scene 10024"]}, {"text": ["#readout-b", "NRMSE 0\\.0"]}]},
+    {"name": "open the methods disclosure", "actions": [{"click": "#methods summary"}, {"wait": 400}], "expect": [{"visible": "#methods p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"visible": "[data-step='1']"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "^Paused"]}]},
+  "export": {"before": [{"select": ["#scene", "10024"]}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 12
+}

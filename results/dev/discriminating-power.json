@@ -1,0 +1,44 @@
+{
+ "dev_seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "mean_nrmse": {
+  "benchmark_full_noisy": 0.08852944744382153,
+  "near_k2": 0.04433290824655868,
+  "near_without_reg": 1.00684348567071,
+  "knls_k2": 0.021444321466328825,
+  "emac": 0.35390375038950617
+ },
+ "paper_ordering_reproduced": true,
+ "ratio_near_over_control": {
+  "ratio": 2.0673495459471063,
+  "ci95_dev": [
+   1.7548943011746359,
+   2.410379779856956
+  ]
+ },
+ "per_scene_near_over_control": [
+  1.6872659659404456,
+  3.069506174475568,
+  1.9139842622459151,
+  2.529726772746995,
+  2.282182017310398,
+  1.5804489244908628,
+  2.1450282466912247,
+  1.4589682943389148
+ ],
+ "discordant_pairs_dev": 8,
+ "cohort_size": 30,
+ "predicted_ci95_half_width_log_ratio_at_cohort": 0.08075936293404518,
+ "margin_log": 0.09531017980432493,
+ "sd_per_scene_log_ratio": 0.25228451695273135,
+ "mde_log_ratio_at_cohort_alpha05_power80": 0.1289697927880184,
+ "resolves": true
+}
