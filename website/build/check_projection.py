@@ -31,7 +31,7 @@ def main():
     if len(data["claims"]) != len(claims):
         problems.append(f"{len(data['claims'])} claims projected, claims.json has {len(claims)}")
 
-    fresh = project_data.build()
+    fresh = project_data.build(public_copy="--public-copy" in sys.argv[1:])
     for key in ("grid", "methods", "map_methods", "map_scale", "example_seed", "validation"):
         if data[key] != fresh[key]:
             problems.append(f"field {key} differs from a fresh projection")

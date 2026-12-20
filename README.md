@@ -68,7 +68,11 @@ npm run check
 npm run preview
 ```
 
-`npm run check` prints `projection check PASS (30 scenes, 42 tagged sentences, 0 problems)`. Preview serves on 127.0.0.1. Set `SITE_BASE` to the path the host serves the site under before building (default `./`).
+The website commands use `--public-copy`: each withheld or path-replaced validation input must match the original and copy hashes recorded in `results/public/public-copies.json`. Other inputs must match their original hash directly. This checks the public release without changing the sealed protocol, validation records or saved results. The projection check compares all 30 scenes and each tagged claim against the saved sources.
+
+Without `--public-copy`, the original strict-input commands remain available for the full private package. They stop at the path-replaced `PROTOCOL.md` in this public copy; the earlier website command list did not account for that distinction.
+
+Preview serves on 127.0.0.1. Set `SITE_BASE` to the path the host serves the site under before building (default `./`).
 
 ## Licences and credits
 

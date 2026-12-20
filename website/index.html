@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
-  <title>NEAR against a fit told K: an independent study</title>
+  <title>NEAR and a fit told the target count</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="description" content="An independent study of NEAR (ICML 2025): in the paper's own simulation, a least-squares fit given the same 64 samples and the same number of targets had lower error than NEAR on 30 of 30 frozen scenes.">
   <link rel="preload" href="/fonts/newsreader/newsreader-normal-200-800-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts/newsreader/font-face.css">
@@ -23,15 +24,16 @@
     </nav>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="lead" aria-labelledby="question">
       <div class="lead-text">
-        <h1 id="question">Is NEAR more accurate than a classical fit told the same number of targets?</h1>
+        <h1 id="question">NEAR and a fit told the target count</h1>
+        <p class="lead-actions"><a class="button primary" href="#bench">Open the scene bench</a> <a class="quiet-link" href="#comparison">Read the comparison</a></p>
         <p class="setting" data-claim="C6">The setting is the paper's own simulation: 2 targets, 20 dB SNR per target, and 64 of the 400 entries of a 20 x 20 virtual array observed (8 x 8 sampling).</p>
         <h2 class="lead-sub">Result on 30 frozen scenes</h2>
-        <p class="finding" data-claim="C1">On 30 simulated scenes generated after the protocol was frozen, NEAR's mean NRMSE was 1.364 times that of a classical fit given the same 64 samples and the same number of targets (95% paired bootstrap interval 1.194 to 1.976).</p>
         <p class="control" data-claim="C4">Mean NRMSE over the 30 scenes was 0.0836 for NEAR and 0.0613 for the control.</p>
-        <p class="lead-actions"><a class="button primary" href="#bench">Open the scene bench</a> <a class="quiet-link" href="#comparison">Read the comparison</a></p>
+        <p class="lead-limit" data-claim="C12">One scene, seed 10013, holds 52.5% of NEAR's NRMSE sum and 65.2% of the control's; its second target sits at elevation -0.696 degrees.</p>
+
       </div>
       <figure class="lead-figure" aria-describedby="example-caption">
         <div id="example" class="example-grid" data-state="loading">
@@ -44,100 +46,7 @@
       </figure>
     </section>
 
-    <section class="parts" aria-label="What this page covers">
-      <div class="stack-grid">
-        <div class="part"><h3>Reproduced</h3><p>NEAR in its released code on 8 development scenes of the paper's simulation, scored with the paper's metric, before anything was frozen.</p></div>
-        <div class="part"><h3>Extended and measured</h3><p>A least-squares fit given the same 64 samples and the same number of targets, run beside NEAR on 30 new scenes under a protocol sealed before they were generated.</p></div>
-        <div class="part"><h3>What the scene bench does</h3><p>Opens any of the 30 scenes, shows the 64 samples each method gets, compares two methods cell by cell and downloads a record that a bundled checker accepts.</p></div>
-      </div>
-    </section>
-
-    <section id="paper" class="chapter" aria-labelledby="paper-title">
-      <h2 id="paper-title">The paper: NEAR, Neural Electromagnetic Array Response</h2>
-      <p class="byline">Yinyan Bu, Jiajie Yu, Kai Zheng, Xinyu Zhang and Piya Pal, ICML 2025. <a href="https://proceedings.mlr.press/v267/bu25c.html">Proceedings page</a>, <a href="https://github.com/J1mmyYu1/NEAR">released code</a> (MIT).</p>
-
-      <h3>What it set out to do</h3>
-      <p>A MIMO radar with transmit antennas on one axis and receive antennas on the other acts as a grid of virtual antennas, 20 x 20 in the paper's simulation. NEAR is given only a sparse set of rows and columns of that grid, 64 entries in the paper's 8 x 8 pattern, and predicts the full grid from one snapshot with no training data. Target angles are then estimated from the completed grid.</p>
-
-      <h3>The method in plain terms</h3>
-      <p>A small neural network takes the position of one virtual antenna, two coordinates, and returns the complex response there. It is fitted only to the measured entries. A regularizer adds the structure that K far-field targets impose: along every row and every column, each entry is a fixed combination of the K entries before it, with one shared set of coefficients learned together with the network. Training runs a warm-up without the regularizer, then an adaptation phase with it. In simulation the paper sets the regularizer's K to the true number of targets.</p>
-      <p>The paper scores the fill-in with NRMSE: the norm of the error over all 400 entries divided by the norm of the noiseless response. It compares NEAR with EMaC (a convex matrix completion method), SIREN and NEAR without its regularizer, with the noisy full array as the benchmark.</p>
-
-      <h3>What the paper's simulation tables compare</h3>
-      <p data-claim="C9">In the paper's simulation tables NEAR is the only method told the number of targets; its model-based baseline, EMaC, is not, and the paper does not compare NEAR with a classical estimator that is.</p>
-
-      <h3>Reproduction on 8 development scenes (2 targets, 20 dB, 8 x 8)</h3>
-      <p data-claim="C29">The scenes come from a generator this study wrote from the paper's Appendix C.1.1, because the released repository has no data generator.</p>
-      <p data-claim="C11">On the 8 development scenes before the freeze, NEAR averaged 0.0443 and the noisy full array 0.0885, the paper's ordering.</p>
-      <div class="scroll-region" role="region" aria-label="Reproduction table" tabindex="0">
-        <table class="figures">
-          <caption>Mean NRMSE, the paper's Table 1 beside this study's 8 development scenes</caption>
-          <thead><tr><th scope="col">Method</th><th scope="col">Paper, Table 1</th><th scope="col">This study, 8 development scenes</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">NEAR</th><td>0.0495</td><td>0.0443</td></tr>
-            <tr><th scope="row">Noisy full array</th><td>0.0825</td><td>0.0885</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p data-claim="C31">The baseline run on the 8 development scenes was within the tolerance written before it.</p>
-      <p class="note">The band for each method was written down before this run. EMaC ran with a different solver from the paper's and is reported for the 30 frozen scenes below.</p>
-    </section>
-
-    <section id="comparison" class="chapter" aria-labelledby="comparison-title">
-      <h2 id="comparison-title">The added comparison: a fit told K, on 30 frozen scenes</h2>
-
-      <h3>The two methods compared</h3>
-      <p data-claim="C7">The control fits K two-dimensional complex exponentials by least squares (periodogram peaks, up to 5 RELAX cycles, Levenberg-Marquardt refinement) from the same 64 noisy samples and the same K that NEAR gets, and it is given no noise level.</p>
-      <p data-claim="C8">NEAR ran in its released code configuration (commit 87138ec): L1 loss, inputs in [0, 1], 5,000 warm-up and 25,000 adaptation steps, learning rates multiplied by 0.1 from step 20,001, and K_max = 2.</p>
-      <p data-claim="C20">A NEAR fit took 126.8 s on one CPU thread (mean of 30 fits); a control fit took 0.03 s (mean of 30).</p>
-
-      <h3>Result on 30 frozen scenes (seeds 10000 to 10029; 2 targets, 20 dB, 8 x 8)</h3>
-      <div class="result-split">
-      <div class="result-text">
-      <p class="label-line"><span class="evidence-label">actual local execution</span></p>
-      <p class="finding" data-claim="C1">On 30 simulated scenes generated after the protocol was frozen, NEAR's mean NRMSE was 1.364 times that of a classical fit given the same 64 samples and the same number of targets (95% paired bootstrap interval 1.194 to 1.976).</p>
-      <p data-claim="C2">The interval lies entirely above the 1.10 equivalence margin, so the protocol's decision is that the control is better.</p>
-      <p data-claim="C3">The control's NRMSE was lower than NEAR's by more than 1% in 30 of 30 scenes; the protocol required at least 10 discordant scenes.</p>
-      <p data-claim="C4">Mean NRMSE over the 30 scenes was 0.0836 for NEAR and 0.0613 for the control.</p>
-      <p data-claim="C5">Per-scene ratios of NEAR's NRMSE to the control's ran from 1.098 to 2.615, with a median of 1.807 over 30 scenes.</p>
-      <p data-claim="C15">The control's NRMSE was above 1.0 on 1 of 30 scenes (3%), under the protocol's 10% cap, so the comparison stands.</p>
-      <p data-claim="C21">A Wilcoxon signed-rank test on the per-scene differences gave p = 1.9e-9; it is descriptive, and the decision rests on the interval.</p>
-      <p data-claim="C27">This is the outcome the protocol predicted if knowing K is enough to match NEAR; it does not show which part of NEAR produces its lead over EMaC.</p>
-
-      <h4>Post hoc, outside the protocol: 29 scenes without scene 10013</h4>
-      <p class="label-line"><span class="evidence-label">authored diagnostic</span></p>
-      <p data-claim="C14">Post hoc and outside the protocol, leaving out scene 10013 gives a ratio of 1.862 over 29 scenes (interval 1.721 to 2.010), with NEAR at 0.0411, the control at 0.0221 and the noisy full array at 0.0819.</p>
-      <p class="note">The reported result stays the 30-scene ratio above.</p>
-      </div>
-      <figure class="plane-figure" aria-describedby="plane-caption">
-        <div id="plane" class="plane-slot" data-state="loading"></div>
-        <figcaption id="plane-caption">The 30 frozen scenes, control NRMSE across and NEAR NRMSE up, both on log scales. The solid line is equal error; the dashed line is NEAR at 1.10 times the control. A point above the solid line is a scene where the control had the lower error. Click a point to open it in the scene bench.</figcaption>
-      </figure>
-      </div>
-
-      <h3>Scene 10013, the one failure</h3>
-      <p data-claim="C12">One scene, seed 10013, holds 52.5% of NEAR's NRMSE sum and 65.2% of the control's; its second target sits at elevation -0.696 degrees.</p>
-      <p data-claim="C13">On scene 10013 both methods that are told K exceed an NRMSE of 1 (NEAR 1.3163, control 1.1986), while the noisy full array reaches 0.0684 and EMaC 0.5361; the cause was not investigated.</p>
-
-      <h3>Table 1 ordering: the 30-scene cohort against the 8 development scenes</h3>
-      <p data-claim="C10">In this cohort NEAR's mean NRMSE (0.0836) sits slightly above the noisy full array's (0.0814); the paper's Table 1 reports NEAR below it (0.0495 against 0.0825).</p>
-      <p data-claim="C11">On the 8 development scenes before the freeze, NEAR averaged 0.0443 and the noisy full array 0.0885, the paper's ordering.</p>
-      <p class="note">Three parts of the setup differ from the paper's: the scenes are random draws, NEAR ran in its released code configuration, and this study wrote the scene generator. Without scene 10013 the paper's ordering returns (post hoc result above).</p>
-
-      <details class="inline-details" id="other-methods">
-      <summary>Same 30 scenes: the other methods</summary>
-      <p data-claim="C16">Descriptive means over 30 scenes: noisy full array 0.0814, EMaC 0.2644, NEAR without its regularizer 0.9549.</p>
-      <p data-claim="C17">EMaC ran with CVXPY 1.9.4 and SCS 3.3.2 in place of the paper's CVX; SCS reported an optimal status on 30 of 30 scenes, and the mean of 0.2644 is above the paper's 0.1889.</p>
-
-      </details>
-      <details class="inline-details" id="kmax4">
-      <summary>15-scene subset with K over-specified (K = 4, true K = 2)</summary>
-      <p data-claim="C18">With K over-specified on a 15-scene subset (K_max = 4 for NEAR, K = 4 for the control, true K = 2), NEAR's mean NRMSE was 1.336 times the control's (interval 1.131 to 1.743); this is descriptive, not a test.</p>
-      <p data-claim="C19">Over-specifying K raised the mean NRMSE by a factor of 1.291 for NEAR (interval 1.188 to 1.963) and 1.192 for the control (1.043 to 2.219) on the same 15 scenes.</p>
-      </details>
-    </section>
-
-    <section id="bench" class="chapter bench" aria-labelledby="bench-title">
+    <section id="bench" class="chapter bench" aria-labelledby="bench-title" tabindex="-1">
       <h2 id="bench-title">Scene bench: one frozen scene at a time</h2>
       <p class="lede">Pick a scene, choose two methods and step through how a scene is scored. Every value comes from the saved run outputs, which a separately written validator recomputed.</p>
       <div id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</div>
@@ -190,6 +99,7 @@
             <p class="ratio-value" id="ratio-readout"></p>
             <p class="ratio-note" id="ratio-note"></p>
           </div>
+          <div class="scene-table-wrap"><p class="table-scroll-hint">Scroll the table sideways on a small screen to read every method and saved source.</p>
           <div class="scroll-region" role="region" aria-label="Per-scene NRMSE table" tabindex="0">
             <table class="figures" id="scene-table">
               <caption id="scene-table-caption"></caption>
@@ -197,11 +107,111 @@
               <tbody></tbody>
             </table>
           </div>
+          </div>
         </div>
         <p class="angles" id="angles"></p>
         <p class="bench-export"><button type="button" id="export" class="button primary">Download scene record</button> <span class="export-note">JSON with the package version, the data hash and claim ids. Check it with <code>python3 website/tools/check_export.py &lt;file&gt;</code>.</span></p>
       </div>
     </section>
+
+    <section class="parts" aria-label="What this page covers">
+      <details class="section-detail"><summary><h2>What this study covers</h2></summary><div class="section-body">
+      <div class="stack-grid">
+        <div class="part"><h3>Reproduced</h3><p>NEAR in its released code on 8 development scenes of the paper's simulation, scored with the paper's metric, before anything was frozen.</p></div>
+        <div class="part"><h3>Extended and measured</h3><p>A least-squares fit given the same 64 samples and the same number of targets, run beside NEAR on 30 new scenes under a protocol sealed before they were generated.</p></div>
+        <div class="part"><h3>What the scene bench does</h3><p>Opens any of the 30 scenes, shows the 64 samples each method gets, compares two methods cell by cell and downloads a record that a bundled checker accepts.</p></div>
+      </div>
+      </div></details>
+    </section>
+
+    <section id="paper" class="chapter" aria-labelledby="paper-title">
+      <details class="section-detail"><summary><h2 id="paper-title">The paper: NEAR, Neural Electromagnetic Array Response</h2></summary><div class="section-body">
+      <p class="byline">Yinyan Bu, Jiajie Yu, Kai Zheng, Xinyu Zhang and Piya Pal, ICML 2025. <a href="https://proceedings.mlr.press/v267/bu25c.html">Proceedings page</a>, <a href="https://github.com/J1mmyYu1/NEAR">released code</a> (MIT).</p>
+
+      <h3>What it set out to do</h3>
+      <p>A MIMO radar with transmit antennas on one axis and receive antennas on the other acts as a grid of virtual antennas, 20 x 20 in the paper's simulation. NEAR is given only a sparse set of rows and columns of that grid, 64 entries in the paper's 8 x 8 pattern, and predicts the full grid from one snapshot with no training data. Target angles are then estimated from the completed grid.</p>
+
+      <h3>The method in plain terms</h3>
+      <p>A small neural network takes the position of one virtual antenna, two coordinates, and returns the complex response there. It is fitted only to the measured entries. A regularizer adds the structure that K far-field targets impose: along every row and every column, each entry is a fixed combination of the K entries before it, with one shared set of coefficients learned together with the network. Training runs a warm-up without the regularizer, then an adaptation phase with it. In simulation the paper sets the regularizer's K to the true number of targets.</p>
+      <p>The paper scores the fill-in with NRMSE: the norm of the error over all 400 entries divided by the norm of the noiseless response. It compares NEAR with EMaC (a convex matrix completion method), SIREN and NEAR without its regularizer, with the noisy full array as the benchmark.</p>
+
+      <h3>What the paper's simulation tables compare</h3>
+      <p data-claim="C9">In the paper's simulation tables NEAR is the only method told the number of targets; its model-based baseline, EMaC, is not, and the paper does not compare NEAR with a classical estimator that is.</p>
+
+      <h3>Reproduction on 8 development scenes (2 targets, 20 dB, 8 x 8)</h3>
+      <p data-claim="C29">The scenes come from a generator this study wrote from the paper's Appendix C.1.1, because the released repository has no data generator.</p>
+      <p data-claim="C11">On the 8 development scenes before the freeze, NEAR averaged 0.0443 and the noisy full array 0.0885, the paper's ordering.</p>
+      <div class="scroll-region" role="region" aria-label="Reproduction table" tabindex="0">
+        <table class="figures">
+          <caption>Mean NRMSE, the paper's Table 1 beside this study's 8 development scenes</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Paper, Table 1</th><th scope="col">This study, 8 development scenes</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">NEAR</th><td>0.0495</td><td>0.0443</td></tr>
+            <tr><th scope="row">Noisy full array</th><td>0.0825</td><td>0.0885</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p data-claim="C31">The baseline run on the 8 development scenes was within the tolerance written before it.</p>
+      <p class="note">The band for each method was written down before this run. EMaC ran with a different solver from the paper's and is reported for the 30 frozen scenes below.</p>
+      </div></details>
+    </section>
+
+    <section id="comparison" class="chapter" aria-labelledby="comparison-title">
+      <h2 id="comparison-title">The added comparison: a fit told K, on 30 frozen scenes</h2>
+
+      <h3>The two methods compared</h3>
+      <p data-claim="C7">The control fits K two-dimensional complex exponentials by least squares (periodogram peaks, up to 5 RELAX cycles, Levenberg-Marquardt refinement) from the same 64 noisy samples and the same K that NEAR gets, and it is given no noise level.</p>
+      <p data-claim="C8">NEAR ran in its released code configuration (commit 87138ec): L1 loss, inputs in [0, 1], 5,000 warm-up and 25,000 adaptation steps, learning rates multiplied by 0.1 from step 20,001, and K_max = 2.</p>
+      <p data-claim="C20">A NEAR fit took 126.8 s on one CPU thread (mean of 30 fits); a control fit took 0.03 s (mean of 30).</p>
+
+      <h3>Result on 30 frozen scenes (seeds 10000 to 10029; 2 targets, 20 dB, 8 x 8)</h3>
+      <div class="result-split">
+      <div class="result-text">
+      <p class="label-line"><span class="evidence-label">actual local execution</span></p>
+      <p class="finding" data-claim="C1">On 30 simulated scenes generated after the protocol was frozen, NEAR's mean NRMSE was 1.364 times that of a classical fit given the same 64 samples and the same number of targets (95% paired bootstrap interval 1.194 to 1.976).</p>
+      <p data-claim="C2">The interval lies entirely above the 1.10 equivalence margin, so the protocol's decision is that the control is better.</p>
+      <p data-claim="C3">The control's NRMSE was lower than NEAR's by more than 1% in 30 of 30 scenes; the protocol required at least 10 discordant scenes.</p>
+      <p data-claim="C4">Mean NRMSE over the 30 scenes was 0.0836 for NEAR and 0.0613 for the control.</p>
+      <p data-claim="C5">Per-scene ratios of NEAR's NRMSE to the control's ran from 1.098 to 2.615, with a median of 1.807 over 30 scenes.</p>
+      <p data-claim="C15">The control's NRMSE was above 1.0 on 1 of 30 scenes (3%), under the protocol's 10% cap, so the comparison stands.</p>
+      <p data-claim="C21">A Wilcoxon signed-rank test on the per-scene differences gave p = 1.9e-9; it is descriptive, and the decision rests on the interval.</p>
+      <p data-claim="C27">This is the outcome the protocol predicted if knowing K is enough to match NEAR; it does not show which part of NEAR produces its lead over EMaC.</p>
+
+      <h4>Post hoc, outside the protocol: 29 scenes without scene 10013</h4>
+      <p class="label-line"><span class="evidence-label">authored diagnostic</span></p>
+      <p data-claim="C14">Post hoc and outside the protocol, leaving out scene 10013 gives a ratio of 1.862 over 29 scenes (interval 1.721 to 2.010), with NEAR at 0.0411, the control at 0.0221 and the noisy full array at 0.0819.</p>
+      <p class="note">The reported result stays the 30-scene ratio above.</p>
+      </div>
+      <figure class="plane-figure" aria-describedby="plane-caption">
+        <p class="plot-scroll-hint">Scroll the plot sideways on a small screen. The scene menu offers the same selection by keyboard.</p>
+        <div id="plane" class="plane-slot" data-state="loading" role="region" aria-label="Cohort error plot" tabindex="0"></div>
+        <figcaption id="plane-caption">The 30 frozen scenes, control NRMSE across and NEAR NRMSE up, both on log scales. The solid line is equal error; the dashed line is NEAR at 1.10 times the control. A point above the solid line is a scene where the control had the lower error. Click a point to open it in the scene bench.</figcaption>
+      </figure>
+      </div>
+
+      <h3>Scene 10013, the one failure</h3>
+      <p data-claim="C12">One scene, seed 10013, holds 52.5% of NEAR's NRMSE sum and 65.2% of the control's; its second target sits at elevation -0.696 degrees.</p>
+      <p data-claim="C13">On scene 10013 both methods that are told K exceed an NRMSE of 1 (NEAR 1.3163, control 1.1986), while the noisy full array reaches 0.0684 and EMaC 0.5361; the cause was not investigated.</p>
+
+      <h3>Table 1 ordering: the 30-scene cohort against the 8 development scenes</h3>
+      <p data-claim="C10">In this cohort NEAR's mean NRMSE (0.0836) sits slightly above the noisy full array's (0.0814); the paper's Table 1 reports NEAR below it (0.0495 against 0.0825).</p>
+      <p data-claim="C11">On the 8 development scenes before the freeze, NEAR averaged 0.0443 and the noisy full array 0.0885, the paper's ordering.</p>
+      <p class="note">Three parts of the setup differ from the paper's: the scenes are random draws, NEAR ran in its released code configuration, and this study wrote the scene generator. Without scene 10013 the paper's ordering returns (post hoc result above).</p>
+
+      <details class="inline-details" id="other-methods">
+      <summary>Same 30 scenes: the other methods</summary>
+      <p data-claim="C16">Descriptive means over 30 scenes: noisy full array 0.0814, EMaC 0.2644, NEAR without its regularizer 0.9549.</p>
+      <p data-claim="C17">EMaC ran with CVXPY 1.9.4 and SCS 3.3.2 in place of the paper's CVX; SCS reported an optimal status on 30 of 30 scenes, and the mean of 0.2644 is above the paper's 0.1889.</p>
+
+      </details>
+      <details class="inline-details" id="kmax4">
+      <summary>15-scene subset with K over-specified (K = 4, true K = 2)</summary>
+      <p data-claim="C18">With K over-specified on a 15-scene subset (K_max = 4 for NEAR, K = 4 for the control, true K = 2), NEAR's mean NRMSE was 1.336 times the control's (interval 1.131 to 1.743); this is descriptive, not a test.</p>
+      <p data-claim="C19">Over-specifying K raised the mean NRMSE by a factor of 1.291 for NEAR (interval 1.188 to 1.963) and 1.192 for the control (1.043 to 2.219) on the same 15 scenes.</p>
+      </details>
+    </section>
+
+
 
     <section id="details" class="chapter details" aria-labelledby="details-title">
       <h2 id="details-title">Details</h2>

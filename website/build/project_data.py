@@ -3,6 +3,7 @@
 Per-scene maps are scaled by the scene's RMS cell magnitude (||Y||_F / 20), so the root mean square of an
 error map equals that method's NRMSE. Values are stored as integers: fills x 100, errors x 1000.
 """
+import argparse
 import ast
 import hashlib
 import json
@@ -28,7 +29,8 @@ MAP_METHODS = ["near_k2", "knls_k2", "emac"]
 
 
 def sha256(path):
-    return hashlib.sha256(open(path, "rb").read()).hexdigest()
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
 
 
 def read_npz(path):
@@ -68,14 +70,39 @@ def scene_maps(arrays, observed):
     return maps
 
 
-def build():
+
+def input_matches(rel, digest, public_manifest=None):
+    path = os.path.join(PKG, rel)
+    if os.path.isfile(path) and sha256(path) == digest:
+        return True
+    if public_manifest is None:
+        return False
+    for entry in public_manifest["path_replaced_in_public_release"]:
+        if (entry["file"] == rel and entry["sha256"] == digest
+                and os.path.isfile(path) and sha256(path) == entry["public_copy_sha256"]):
+            return True
+    if os.path.exists(path):
+        return False
+    for entry in public_manifest["copies"]:
+        copy_path = os.path.join(PKG, entry["copy"])
+        if (entry["source"] == rel and entry["source_sha256"] == digest
+                and os.path.isfile(copy_path) and sha256(copy_path) == entry["copy_sha256"]):
+            return True
+    return False
+
+
+def build(public_copy=False):
+    public_manifest = None
+    if public_copy:
+        with open(os.path.join(PKG, "results/public/public-copies.json")) as f:
+            public_manifest = json.load(f)
     validations = [f for f in os.listdir(os.path.join(PKG, "results")) if f.endswith("-validation.json")]
     assert validations, "no validation results"
     for name in validations:
         rec = json.load(open(os.path.join(PKG, "results", name)))
         assert rec["passed"] is True, f"{name} did not pass"
         for rel, digest in rec["inputs"].items():
-            assert sha256(os.path.join(PKG, rel)) == digest, f"{rel} changed after {name}"
+            assert input_matches(rel, digest, public_manifest), f"{rel} changed after {name}"
     val = json.load(open(os.path.join(PKG, VALIDATION)))
     assert val["run"] == RUN
     observed = observed_indices()
@@ -119,7 +146,10 @@ def build():
 
 
 def main():
-    data = build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--public-copy", action="store_true", help="Check the documented path-free copies when an original was withheld or path-replaced")
+    args = parser.parse_args()
+    data = build(public_copy=args.public_copy)
     body = json.dumps(data, sort_keys=True)
     data["data_sha256"] = hashlib.sha256(body.encode()).hexdigest()
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

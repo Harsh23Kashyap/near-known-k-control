@@ -179,3 +179,26 @@ details[open] { padding-bottom: 16px; }
 .inline-details { margin-top: 32px; }
 .chapter .inline-details:last-of-type { border-bottom: 0; }
 .inline-details > summary { font-size: 1.25rem; }
+
+/* Put the saved-scene workflow before the longer paper reading. */
+.lead-limit { color: var(--ink-2); padding-left: 1rem; border-left: 2px solid var(--line); }
+.section-detail > summary { cursor: pointer; display: flex; align-items: center; gap: 1rem; list-style: none; }
+.section-detail > summary::-webkit-details-marker { display: none; }
+.section-detail > summary::before { content: "+"; color: var(--accent); flex: none; }
+.section-detail[open] > summary::before { content: "−"; }
+.section-detail > summary h2 { margin: 0; }
+.section-body { padding-top: 1.5rem; }
+#main:focus, #bench:focus { outline: none; }
+.plane-slot { overflow-x: auto; }
+.plane-slot svg { min-width: 30rem; max-width: none; }
+.plot-scroll-hint { font-size: 1rem; color: var(--ink-2); }
+
+.result-split > * { min-width: 0; }
+.plane-figure, .plane-slot { min-width: 0; max-width: 100%; }
+.plane-slot { aspect-ratio: auto; }
+.plane-slot svg { height: auto; }
+
+.bench-facts > * { min-width: 0; }
+#scene-table { min-width: 42rem; }
+#scene-table th, #scene-table td { white-space: nowrap; }
+.table-scroll-hint { font-size: 1rem; color: var(--ink-2); margin-top: 1rem; }

@@ -177,7 +177,11 @@ function setupBench(data: StudyData): void {
   pauseBtn.addEventListener("click", () => playback.pause());
   resetBtn.addEventListener("click", () => { playback.reset(); playing = "idle"; playBtn.textContent = "Play"; playstate.textContent = stateText(); });
 
-  const syncMotion = () => { playBtn.hidden = reducedMotion.matches; pauseBtn.hidden = reducedMotion.matches; };
+  const syncMotion = () => {
+    if (reducedMotion.matches) playback.pause();
+    playBtn.hidden = reducedMotion.matches;
+    pauseBtn.hidden = reducedMotion.matches;
+  };
   reducedMotion.addEventListener("change", syncMotion);
   syncMotion();
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { render(); renderExample(data); });
@@ -230,3 +234,20 @@ async function start(): Promise<void> {
 
 $("#retry").addEventListener("click", () => void start());
 void start();
+
+function revealLinkedReading(): void {
+  let id: string;
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+  const target = document.getElementById(id);
+  if (!target) return;
+  for (let node: HTMLElement | null = target; node; node = node.parentElement) {
+    if (node instanceof HTMLDetailsElement) node.open = true;
+  }
+  const section = target.matches("section")
+    ? target.querySelector<HTMLDetailsElement>(":scope > details.section-detail")
+    : null;
+  if (section) section.open = true;
+  requestAnimationFrame(() => target.scrollIntoView());
+}
+window.addEventListener("hashchange", revealLinkedReading);
+revealLinkedReading();

@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "data": "python3 build/project_data.py && python3 build/fill_claims.py",
+    "data": "python3 build/project_data.py --public-copy && python3 build/fill_claims.py",
     "build": "npm run data && vite build",
-    "check": "python3 build/check_projection.py",
+    "check": "python3 build/test_public_inputs.py && python3 build/check_projection.py --public-copy",
     "preview": "vite preview --host 127.0.0.1"
   },
   "devDependencies": {
