@@ -51,7 +51,7 @@ export function drawPlane(host: HTMLElement, scenes: Scene[], selected: number, 
     c.append(el("title", {}, `Scene ${picked.seed}`));
     points.append(c);
     const anchorEnd = cx > W - 140;
-    points.append(el("text", { x: anchorEnd ? cx - 10 : cx - 12, y: cy - 12, "text-anchor": "end", "font-size": 13, fill: ink, stroke: surface, "stroke-width": 4, "paint-order": "stroke", "font-family": "Newsreader, serif" }, `Scene ${picked.seed}`));
+    points.append(el("text", { x: anchorEnd ? cx - 10 : cx + 12, y: cy - 12, "text-anchor": anchorEnd ? "end" : "start", "font-size": 13, fill: ink, stroke: surface, "stroke-width": 4, "paint-order": "stroke", "font-family": "Newsreader, serif" }, `Scene ${picked.seed}`));
   }
   svg.append(points);
   host.replaceChildren(svg);
