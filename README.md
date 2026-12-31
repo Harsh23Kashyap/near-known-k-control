@@ -1,5 +1,7 @@
 # NEAR with a known-K least-squares control
 
+[Study website](https://harsh23kashyap.github.io/near-known-k-control/)
+
 An independent study of NEAR: Neural Electromagnetic Array Response (Yinyan Bu, Jiajie Yu, Kai Zheng, Xinyu Zhang and Piya Pal, ICML 2025); not affiliated with or endorsed by its authors. Built by Harsh Kashyap.
 
 NEAR fills in a radar's virtual-array response from a few measured positions. A small network maps each position to a complex response, and a regularizer adds the structure that K far-field targets impose. In the paper's simulation tables NEAR is the only method told the number of targets K; its model-based baseline, EMaC, is not.
