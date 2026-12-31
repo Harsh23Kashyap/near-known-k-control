@@ -202,3 +202,22 @@ details[open] { padding-bottom: 16px; }
 #scene-table { min-width: 42rem; }
 #scene-table th, #scene-table td { white-space: nowrap; }
 .table-scroll-hint { font-size: 1rem; color: var(--ink-2); margin-top: 1rem; }
+
+@media (max-width: 400px) {
+  .section-detail > summary h2 {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .bench-controls .field {
+    min-inline-size: 0;
+    overflow: clip;
+  }
+  .bench-controls select {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+  .bench-controls select:focus-visible {
+    outline-offset: -4px;
+  }
+}
